@@ -4,6 +4,7 @@
 > **Core Finding:** *Under a fixed Nepali word budget (`7.5M` words + `2k` native Nepali SFT), shorter token sequences consistently reduce KV-cache use, while response latency, generation stability, and downstream answer quality depend jointly on model architecture, fixed-word gradient update budget, and evaluation task.*
 
 [![Live Blind Evaluation App](https://img.shields.io/badge/Blind%20Human%20Eval-Live%20on%20Vercel-254EDB?style=flat-square)](https://nepali-slm-blind-eval.vercel.app)
+[![Hugging Face Models](https://img.shields.io/badge/Models-Hugging%20Face%20Hub-FFD21E?style=flat-square&logo=huggingface&logoColor=000)](https://huggingface.co/newpane/nepali-slm-script-vs-tokenizer)
 [![License: MIT](https://img.shields.io/badge/Code%20License-MIT-15803D?style=flat-square)](LICENSE)
 
 This repository organizes **all code, trained `+8k` tokenizers, romanization & calibration resources, experimental findings, item-level prediction logs, post-audit verification suites, and the live Blind Human Evaluation Studio** for our controlled Nepali SLM study across three open-weight model families spanning the Devanagari fertility spectrum:
@@ -12,7 +13,7 @@ This repository organizes **all code, trained `+8k` tokenizers, romanization & c
 - **Medium baseline Devanagari (`3.753` tpw):** `meta-llama/Llama-3.2-3B`
 - **Good baseline Devanagari (`2.216` tpw):** `google/gemma-3-1b-pt`
 
-*(Multi-GB LoRA + embedding model checkpoints and the full 15M-word parallel CPT corpora are excluded from Git and scheduled for a companion Hugging Face Hub release after Phase 4 blind human evaluation.)*
+**Trained Model Checkpoints (12 final PEFT + resized-embedding adapters, ~23 GB):** Hosted on Hugging Face Hub at **[newpane/nepali-slm-script-vs-tokenizer](https://huggingface.co/newpane/nepali-slm-script-vs-tokenizer)**.
 
 ---
 
@@ -78,8 +79,24 @@ After identifying and fixing a 256-special-token ID collision in the original Ll
 
 ---
 
-## Upcoming Hugging Face Hub Release
+## Hosted Model Checkpoints on Hugging Face Hub
 
-Model checkpoints (LoRA + resized embedding adapters for all 18 main runs, 15M pilot, and clean Phase 4B `FIXED_v2` runs) and the full `15M`-word parallel 4-script CPT datasets will be published on Hugging Face Hub once Phase 4 blind human evaluation concludes.
+All **`12` final post-CPT + SFT adapter checkpoints** (`~23 GB` total — covering Llama-3.2-3B `c2`, clean `c3_repaired_8k_FIXED_v2`, `c4`, `c5`, `c6`, clean `ablation_naive_8k_FIXED_v2`, `ablation_rom_std_sft_only`, Gemma-3-1B `c4/c5/c6`, and SmolLM2-1.7B `c2/c4`) plus all `4` verified `+8k` tokenizers are live at:
+
+- **Hugging Face Model Repo:** [https://huggingface.co/newpane/nepali-slm-script-vs-tokenizer](https://huggingface.co/newpane/nepali-slm-script-vs-tokenizer)
+
+```python
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from peft import PeftModel
+
+repo_id = "newpane/nepali-slm-script-vs-tokenizer"
+subfolder = "llama-3.2-3b/c3_repaired_8k_FIXED_v2"
+
+tok = AutoTokenizer.from_pretrained(repo_id, subfolder=subfolder, use_fast=True)
+base = AutoModelForCausalLM.from_pretrained("meta-llama/Llama-3.2-3B", torch_dtype=torch.bfloat16, device_map="auto")
+base.resize_token_embeddings(len(tok), pad_to_multiple_of=64, mean_resizing=False)
+model = PeftModel.from_pretrained(base, repo_id, subfolder=subfolder)
+```
 
 For complete numerical tables, statistical CIs, and point-by-point audit responses, see [results/VERIFICATION_DOSSIER.md](results/VERIFICATION_DOSSIER.md).
