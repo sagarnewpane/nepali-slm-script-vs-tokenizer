@@ -107,7 +107,7 @@ nepali-slm-script-vs-tokenizer/
 
 ### 1. Load Any Trained Adapter from Hugging Face Hub
 
-All **`12` final PEFT + resized-embedding adapters** (`~23 GB`) and all `4` trained `+8k` tokenizers are hosted at **[newpane/nepali-slm-script-vs-tokenizer](https://huggingface.co/newpane/nepali-slm-script-vs-tokenizer)**:
+All **`21` final PEFT + resized-embedding adapters** (`~35 GB` — covering `100%` of the `3 × 6` controlled matrix across Llama-3.2-3B [`8`], Gemma-3-1B [`6`], and SmolLM2-1.7B [`7`], including the `15M` pilot and both Llama ablations) plus all `4` trained `+8k` tokenizers are hosted at **[newpane/nepali-slm-script-vs-tokenizer](https://huggingface.co/newpane/nepali-slm-script-vs-tokenizer)**:
 
 ```python
 import torch
