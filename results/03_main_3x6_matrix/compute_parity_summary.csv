@@ -1,0 +1,10 @@
+comparison_group,condition,cpt_ne_words,cpt_tokens_seen,cpt_opt_steps,cpt_flops_1e17,total_train_gpu_hrs,post_cpt_bpb,belebele_acc,cls_macro_f1
+SmolLM2-1.7B Word-vs-Compute Parity,c2_7.5M (devanagari),7500114,56721408,1731,6.29,2.335,0.589,0.2822,0.1755
+SmolLM2-1.7B Word-vs-Compute Parity,c3_7.5M (devanagari),7500114,13795328,421,1.557,0.562,0.8431,0.2567,0.1621
+SmolLM2-1.7B Word-vs-Compute Parity,c3_15M_pilot (devanagari),15000976,27590656,842,3.114,1.071,0.7579,0.2756,0.1662
+SmolLM2-1.7B Word-vs-Compute Parity,c4_7.5M (rom_lossless),7500114,27820032,849,3.085,1.106,0.6793,0.2844,0.1667
+SmolLM2-1.7B Word-vs-Compute Parity,c5_7.5M (rom_std),7500114,23592960,720,2.616,0.943,0.6334,0.2767,0.1829
+SmolLM2-1.7B Word-vs-Compute Parity,c6_7.5M (rom_nat),7500114,23396352,714,2.594,0.923,0.7154,0.2622,0.1667
+Llama-3.2-3B Regex-Repair Ablation,c2 (orig_dev),7500114,27951104,853,6.13,2.046,0.4628,0.3178,0.1734
+Llama-3.2-3B Regex-Repair Ablation,c3 (repaired_+8k),7500114,13729792,419,3.052,1.074,0.5684,0.3222,0.2158
+Llama-3.2-3B Regex-Repair Ablation,ablation_naive_+8k (NO regex repair),7500114,24141824,736,N/A (L4 run),1.933,—,0.3311,0.0843

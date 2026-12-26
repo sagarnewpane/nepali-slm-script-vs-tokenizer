@@ -1,0 +1,315 @@
+{
+  "run_tag": "good_c2_dev_orig_cpt_sft_7p5Mw_sft2k_seed42",
+  "smoke": false,
+  "precision": "bf16_lora",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "model_tier": "good",
+  "model_id": "google/gemma-3-1b-pt",
+  "condition_id": 2,
+  "condition_name": "dev_orig_cpt_sft",
+  "script": "devanagari",
+  "seed": 42,
+  "cpt_seed": 42,
+  "trainable_params": 328081408,
+  "total_params": 1327967360,
+  "mean_init_stats": {},
+  "cpt": {
+    "skipped": false,
+    "reused_checkpoint": false,
+    "cpt_ne_words": 7500114,
+    "cpt_en_words": 833512,
+    "cpt_chunks": 16039,
+    "cpt_opt_steps": 501,
+    "cpt_tokens_seen": 16416768,
+    "cpt_tokens_per_sec": 7922.6,
+    "cpt_gpu_seconds": 2072.1,
+    "cpt_flops_est": 1.3080559236415488e+17,
+    "pre_cpt_val": {
+      "val_docs": 111,
+      "val_nll_per_token": 3.1598,
+      "val_ppl": 23.567,
+      "val_bpb_script_bytes": 0.53,
+      "val_bpb_dev_ref_bytes": 0.53,
+      "val_bits_per_word": 9.161,
+      "val_tokens": 23195
+    },
+    "post_cpt_val": {
+      "val_docs": 111,
+      "val_nll_per_token": 2.9055,
+      "val_ppl": 18.275,
+      "val_bpb_script_bytes": 0.4873,
+      "val_bpb_dev_ref_bytes": 0.4873,
+      "val_bits_per_word": 8.424,
+      "val_tokens": 23195
+    },
+    "loss_curve": [
+      {
+        "step": 1,
+        "loss": 3.8605
+      },
+      {
+        "step": 25,
+        "loss": 2.9592
+      },
+      {
+        "step": 50,
+        "loss": 2.8961
+      },
+      {
+        "step": 75,
+        "loss": 2.8267
+      },
+      {
+        "step": 100,
+        "loss": 2.8376
+      },
+      {
+        "step": 125,
+        "loss": 2.8083
+      },
+      {
+        "step": 150,
+        "loss": 2.817
+      },
+      {
+        "step": 175,
+        "loss": 2.813
+      },
+      {
+        "step": 200,
+        "loss": 2.6992
+      },
+      {
+        "step": 225,
+        "loss": 2.7584
+      },
+      {
+        "step": 250,
+        "loss": 2.7734
+      },
+      {
+        "step": 275,
+        "loss": 2.8054
+      },
+      {
+        "step": 300,
+        "loss": 2.7921
+      },
+      {
+        "step": 325,
+        "loss": 2.6518
+      },
+      {
+        "step": 350,
+        "loss": 2.7518
+      },
+      {
+        "step": 375,
+        "loss": 2.6778
+      },
+      {
+        "step": 400,
+        "loss": 2.7426
+      },
+      {
+        "step": 425,
+        "loss": 2.859
+      },
+      {
+        "step": 450,
+        "loss": 2.7771
+      },
+      {
+        "step": 475,
+        "loss": 2.6772
+      },
+      {
+        "step": 500,
+        "loss": 2.6678
+      },
+      {
+        "step": 501,
+        "loss": 2.7046
+      }
+    ]
+  },
+  "sft": {
+    "sft_scale": "2k",
+    "sft_examples": 2000,
+    "sft_opt_steps": 375,
+    "sft_tokens_seen": 704265,
+    "sft_gpu_seconds": 338.7,
+    "loss_curve": [
+      {
+        "step": 1,
+        "loss": 2.3603
+      },
+      {
+        "step": 25,
+        "loss": 2.252
+      },
+      {
+        "step": 50,
+        "loss": 2.3657
+      },
+      {
+        "step": 75,
+        "loss": 2.5353
+      },
+      {
+        "step": 100,
+        "loss": 2.2921
+      },
+      {
+        "step": 125,
+        "loss": 2.3217
+      },
+      {
+        "step": 150,
+        "loss": 1.9873
+      },
+      {
+        "step": 175,
+        "loss": 1.6366
+      },
+      {
+        "step": 200,
+        "loss": 1.7819
+      },
+      {
+        "step": 225,
+        "loss": 1.8596
+      },
+      {
+        "step": 250,
+        "loss": 1.9096
+      },
+      {
+        "step": 275,
+        "loss": 1.916
+      },
+      {
+        "step": 300,
+        "loss": 1.5828
+      },
+      {
+        "step": 325,
+        "loss": 1.7352
+      },
+      {
+        "step": 350,
+        "loss": 1.4561
+      },
+      {
+        "step": 375,
+        "loss": 1.7249
+      }
+    ],
+    "post_sft_val": {
+      "val_docs": 111,
+      "val_nll_per_token": 3.1411,
+      "val_ppl": 23.13,
+      "val_bpb_script_bytes": 0.5268,
+      "val_bpb_dev_ref_bytes": 0.5268,
+      "val_bits_per_word": 9.107,
+      "val_tokens": 23195
+    }
+  },
+  "eval": {
+    "belebele_n": 900,
+    "belebele_acc": 0.3056,
+    "nepali_cls_n": 498,
+    "nepali_cls_acc": 0.3353,
+    "nepali_cls_macro_f1": 0.1709,
+    "english_arc_n": 400,
+    "english_arc_acc": 0.4175
+  },
+  "hyperparams": {
+    "cpt_seq_len": 1024,
+    "sft_seq_len": 1024,
+    "cpt_lr": 0.0001,
+    "sft_lr": 0.0001,
+    "sft_emb_lr": 2e-05,
+    "lora_r": 32,
+    "lora_alpha": 64,
+    "cpt_effective_batch": 32,
+    "sft_effective_batch": 16,
+    "sft_epochs": 3,
+    "cpt_max_words": 7500000
+  },
+  "saved_artifacts": [
+    "metrics.json",
+    "belebele_predictions.jsonl",
+    "nepali_cls_predictions.jsonl",
+    "arc_predictions.jsonl",
+    "gen_outputs.jsonl",
+    "checkpoint/"
+  ],
+  "efficiency": {
+    "fair_max_new_tokens": 177,
+    "est_script_tpw": 2.216,
+    "n_gen_prompts": 40,
+    "mean_latency_sec": 3.337,
+    "mean_output_tokens": 48.7,
+    "tokens_per_sec": 14.6,
+    "mean_kv_cache_mb": 5.63,
+    "peak_kv_cache_mb": 10.16,
+    "eos_stop_rate": 0.95,
+    "repetition_loop_rate": 0.075,
+    "peak_vram_mb": 7078.8
+  },
+  "gen_samples": [
+    {
+      "id": "belebele_0000",
+      "prompt": "सबै नोटहरूराम्ररी पल्टाउँदा - आफ्ना औँलाहरूले धेरै अनावश्यक गति नबनाउने प्रयास गगर्दै तपाईंको हात सम्भव भएसम्म शान्त छ भनि सु निश्चित गर्नुहोस्। यो तरिकाले, तपाईं सम्भव भएसम्म कम थाक्नुहुनेछ। याद गर्नुहोस् पियानोमा जस्तो अतिरिक्त आवाजको लाग",
+      "reference_answer": "थप भोल्यूमका लागि, कुञ्जीहरू थिचे जत्तिकै बल बढाउनुहोस्",
+      "response": "सबै नोटहरू राम्ररी पल्टाउँदा - आफ्ना औँलाहरूले धेरै अनावश्यक गति नबनाउने प्रयास गगर्दै तपाईंको हात सम्भव भएसम्म शान्त छ भनि निश्चित गर्नुहोस्। यो तरिकाले, तपाईं सम्भव भएसम्म कम थाक्नुहुनेछ। याद गर्नुहोस् पियानोमा जस्तो अतिरिक्त आवाजको लागि कुञ्जीहरूलाई धेरै बलले थिच्नु आवश्यक छैन। अकोर्डियनमा, अतिरिक्त आवाज प्राप्त गर्न, तपाईं थप दवाब वा वेगका साथ बेलोजको प्रयोग गर्नुहुन्छ।",
+      "out_tokens": 125,
+      "latency_sec": 8.645,
+      "eos_stop": true,
+      "rep_loop": false
+    },
+    {
+      "id": "belebele_0022",
+      "prompt": "बालीमा सो एजेन्डामा अन्य विषयहरूमा विश्वका बाँकी रहेका जङ्गल बचाउनु र विकासशील राष्ट्रहरूलाई कम प्रदूषण गर्ने तरिकाबाट अगाडि बढ्न मद्दत गर्न प्रविधि बाँड्नु समावेश छन्। यसका साथै, विश्वव्यापी उष्णताले प्रभाव पारेका देशहरूलाई यसका असरहरूसँग ",
+      "reference_answer": "विकासशील राष्ट्रहरूमा प्रविधि ल्याउने",
+      "response": "सङ्घीय राष्ट्रसङ्घको ग्लोबल वार्मिंग कोषले जलवायु परिवर्तनका लागि जिम्मेवार कार्बन उत्सर्जन घटाउने र विकासशील देशहरूलाई यसको असरहरू सहिष्णु बनाउने प्रयास गर्ने लक्ष्य राखेको छ।",
+      "out_tokens": 49,
+      "latency_sec": 3.385,
+      "eos_stop": true,
+      "rep_loop": false
+    },
+    {
+      "id": "belebele_0044",
+      "prompt": "सरकारी अनुसन्धानकर्ताहरूले बुधबार दुईवटा “काला बाकस” नामक उडान रेकर्डर बरामद गरेको भनेर सिन्ह्वाले भन्यो। साथी कुस्तीवाजहरूले पनि लुनालाई श्रद्धान्जली अर्पण गरे। टोमी ड्रिमरले भने “लुना अत्यधिकताको पहिली रानी हुनुहुन्थ्यो। मेरी पहिली प्रबन्",
+      "reference_answer": "टोमी ड्रिमर",
+      "response": "लुनालाई \"चरम रानी\" भनेर कसैले सम्बोधन गर्नुभएको छैन।",
+      "out_tokens": 22,
+      "latency_sec": 1.513,
+      "eos_stop": true,
+      "rep_loop": false
+    },
+    {
+      "id": "belebele_0066",
+      "prompt": "क्याप्सूल पृथ्वीमा पुगेर वायुमण्डलमा प्रवेश गर्छ, बिहान 5 बजे (पूर्वी समय) मा, यसले उत्तरी क्यालिफर्निया, ओरेगन, नेभादा र उताह (Northern California, Oregon, Nevada and Utah) मा मानिसहरूलाई धेरै प्रकाश कार्यक्रम राख्ने अपेक्षा गरिन्छ। क्याप्",
+      "reference_answer": "उत्तरी क्यालिफोर्निया",
+      "response": "स्टारडस्टले उत्तरबाट दक्षिणतिर यात्रा गर्छ, उत्तरबाट दक्षिणतिर।",
+      "out_tokens": 18,
+      "latency_sec": 1.267,
+      "eos_stop": true,
+      "rep_loop": false
+    },
+    {
+      "id": "belebele_0088",
+      "prompt": "JAS 39C ग्रिपेन स्थानीय समयअनुसार बिहान 9:30 बजे (0230 UTC) रनवेमा दुर्घटनाग्रस्त हुँदै विस्फोट हुन पुगेको थियो र जसले गर्दा विमानस्थलले व्यावसायिक उडानहरू बन्द गरेको थियो। पाइलटलाई स्क्वाड्रोन नेता डिलोक्रिट पट्टावीको रूपमा पहिचान गरियो। स",
+      "reference_answer": "यो घुम्यो",
+      "response": "AIGC: एआई-संचालित गियर, जसले एआई-संचालित गियरलाई अनुमति दिन्छ।",
+      "out_tokens": 29,
+      "latency_sec": 2.013,
+      "eos_stop": true,
+      "rep_loop": false
+    }
+  ],
+  "total_job_seconds": 3127.6,
+  "est_modal_cost_usd_a100_40gb": 1.8244
+}

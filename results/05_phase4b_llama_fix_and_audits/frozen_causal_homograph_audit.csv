@@ -1,0 +1,4 @@
+label,coll_native_cue,coll_target_rom_std,coll_masked_only,ctrl_native_cue,ctrl_target_rom_std,ctrl_masked_only,coll_drop,ctrl_drop,did_extra_collision_drop,did_ci95_lo,did_ci95_hi
+c0_base,0.7167,0.6167,0.6333,0.6667,0.6667,0.6,0.1,0.0,0.1,-0.0333,0.2333
+c2_dev_orig,0.8167,0.65,0.65,0.6667,0.6333,0.6,0.1667,0.0333,0.1333,0.0,0.25
+c3_repaired_FIXED,0.65,0.5833,0.6333,0.6,0.6333,0.5333,0.0667,-0.0333,0.1,-0.0333,0.2333

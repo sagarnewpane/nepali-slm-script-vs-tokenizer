@@ -1,0 +1,13 @@
+{
+  "run_tag": "medium_ablation_naive_8k_cpt_sft_7p5Mw_sft2k_seed42",
+  "model_id": "meta-llama/Llama-3.2-3B",
+  "script": "devanagari",
+  "do_cpt": true,
+  "cpt_opt_steps": 736,
+  "cpt_tokens_seen": 24141824,
+  "sft_opt_steps": 375,
+  "belebele_acc": 0.3311,
+  "nepali_cls_macro_f1": 0.0843,
+  "english_arc_acc": 0.4975,
+  "total_wall_sec": 6958.0
+}

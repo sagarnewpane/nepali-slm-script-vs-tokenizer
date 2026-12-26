@@ -1,0 +1,48 @@
+{
+  "weak_rom_std_duplicate_groups": 30,
+  "weak_rom_std_theoretical_upper_bound": 0.5,
+  "side0_vs_side1_accuracy": {
+    "c0_base_dev": {
+      "weak_side0": 0.5333,
+      "weak_side1": 0.6,
+      "strong_side0": 0.7,
+      "strong_side1": 0.7333
+    },
+    "c0_base_std": {
+      "weak_side0": 0.5,
+      "weak_side1": 0.5,
+      "strong_side0": 0.5667,
+      "strong_side1": 0.6333
+    },
+    "c2": {
+      "weak_side0": 0.6,
+      "weak_side1": 0.6667,
+      "strong_side0": 0.8,
+      "strong_side1": 0.8667
+    },
+    "c3": {
+      "weak_side0": 0.4667,
+      "weak_side1": 0.6,
+      "strong_side0": 0.6,
+      "strong_side1": 0.6667
+    },
+    "c4": {
+      "weak_side0": 0.6,
+      "weak_side1": 0.5333,
+      "strong_side0": 0.6,
+      "strong_side1": 0.5333
+    },
+    "c5": {
+      "weak_side0": 0.5333,
+      "weak_side1": 0.4667,
+      "strong_side0": 0.6667,
+      "strong_side1": 0.5667
+    },
+    "c6": {
+      "weak_side0": 0.5,
+      "weak_side1": 0.4333,
+      "strong_side0": 0.6667,
+      "strong_side1": 0.4667
+    }
+  }
+}

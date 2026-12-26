@@ -1,0 +1,6 @@
+label,script,n_all_domains,necco_text_acc,necco_rotated_letter_acc,necco_human_rom298_acc
+c2_dev_orig,devanagari,1292,0.2949,0.4474,
+c3_repaired_FIXED,devanagari,1292,0.2957,0.38,
+naive_8k_FIXED,devanagari,1292,0.2833,0.4412,
+c5_rom_std,rom_std,1292,0.3019,0.394,0.245
+c6_rom_nat,rom_nat,1292,0.3003,0.3808,0.2651

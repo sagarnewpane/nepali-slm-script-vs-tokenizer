@@ -1,0 +1,24 @@
+{
+  "n_c4_items": 120,
+  "n_nonempty": 120,
+  "pct_with_devanagari": 100.0,
+  "n_hex_escape_artifacts": 0,
+  "mean_dev_char_ratio": 1.0,
+  "by_tier": {
+    "has_dev": {
+      "good": 1.0,
+      "medium": 1.0,
+      "poor": 1.0
+    },
+    "has_escape_artifact": {
+      "good": 0.0,
+      "medium": 0.0,
+      "poor": 0.0
+    },
+    "dev_char_ratio": {
+      "good": 1.0,
+      "medium": 1.0,
+      "poor": 1.0
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "project": "Fix the Script or Fix the Tokenizer? Separating Token Fertility from Script Ambiguity in Small Language Model Adaptation (A Controlled Study on Nepali)",
+  "phase0_locked_at": "2026-12-12",
+  "vocab_extension_budget": 8000,
+  "selected_models": [
+    {
+      "tier": "poor",
+      "role": "pilot_and_primary",
+      "model_id": "HuggingFaceTB/SmolLM2-1.7B",
+      "base_vocab_size": 49152,
+      "has_matra_split_bug": true,
+      "step0_ne_base_tpw": 7.792,
+      "step0_ne_rom_lossless_tpw": 3.661,
+      "step0_ne_rom_std_tpw": 3.092,
+      "step0_ne_naive_8k_tpw": 4.738,
+      "step0_ne_repaired_8k_tpw": 1.827,
+      "condition3_mode": "repaired",
+      "condition3_tokenizer_path": "step0_outputs/repaired_tokenizers/HuggingFaceTB__SmolLM2-1.7B_ne_repaired_+8000.json"
+    },
+    {
+      "tier": "medium",
+      "role": "secondary",
+      "model_id": "meta-llama/Llama-3.2-3B",
+      "base_vocab_size": 128000,
+      "has_matra_split_bug": true,
+      "step0_ne_base_tpw": 3.753,
+      "step0_ne_rom_lossless_tpw": 3.394,
+      "step0_ne_rom_std_tpw": 2.854,
+      "step0_ne_naive_8k_tpw": 3.224,
+      "step0_ne_repaired_8k_tpw": 1.774,
+      "condition3_mode": "repaired",
+      "condition3_tokenizer_path": "step0_outputs/repaired_tokenizers/meta-llama__Llama-3.2-3B_ne_repaired_+8000.json"
+    },
+    {
+      "tier": "good",
+      "role": "secondary",
+      "model_id": "google/gemma-3-1b-pt",
+      "base_vocab_size": 262144,
+      "has_matra_split_bug": false,
+      "step0_ne_base_tpw": 2.216,
+      "step0_ne_rom_lossless_tpw": 3.158,
+      "step0_ne_rom_std_tpw": 2.555,
+      "step0_ne_naive_8k_tpw": 1.564,
+      "step0_ne_repaired_8k_tpw": 1.564,
+      "condition3_mode": "extended",
+      "condition3_tokenizer_path": "step0_outputs/repaired_tokenizers/google__gemma-3-1b-pt_ne_extended_+8000.json"
+    }
+  ],
+  "conditions": [
+    {
+      "id": 1,
+      "name": "dev_orig_sft",
+      "script": "devanagari",
+      "tokenizer": "original",
+      "cpt": false,
+      "sft": true
+    },
+    {
+      "id": 2,
+      "name": "dev_orig_cpt_sft",
+      "script": "devanagari",
+      "tokenizer": "original",
+      "cpt": true,
+      "sft": true
+    },
+    {
+      "id": 3,
+      "name": "dev_repaired_8k_cpt_sft",
+      "script": "devanagari",
+      "tokenizer": "repaired_or_extended_+8000",
+      "cpt": true,
+      "sft": true
+    },
+    {
+      "id": 4,
+      "name": "rom_lossless_cpt_sft",
+      "script": "rom-lossless",
+      "tokenizer": "original",
+      "cpt": true,
+      "sft": true
+    },
+    {
+      "id": 5,
+      "name": "rom_std_cpt_sft",
+      "script": "rom-std",
+      "tokenizer": "original",
+      "cpt": true,
+      "sft": true
+    },
+    {
+      "id": 6,
+      "name": "rom_nat_cpt_sft",
+      "script": "rom-nat",
+      "tokenizer": "original",
+      "cpt": true,
+      "sft": true
+    }
+  ],
+  "cpt_english_replay_ratio": 0.1,
+  "cpt_target_nepali_words": 7500000,
+  "cpt_saturation_pilot_nepali_words": 15000000,
+  "sft_lora_lr": 0.0001,
+  "sft_embedding_lr": 2e-05,
+  "compute_platform": {
+    "provider": "Modal",
+    "monthly_credit_usd": 30,
+    "preferred_gpus": [
+      "A100-40GB",
+      "L4",
+      "A10G"
+    ]
+  },
+  "executed_protocol": {
+    "status": "COMPLETE (33 GPU runs: 18 A100 main matrix + 12 Base C0 + 15M pilot + 2 Llama-3.2-3B ablations)",
+    "executed_cpt_nepali_words": 7500000,
+    "executed_cpt_saturation_pilot_words": 15000000,
+    "executed_cpt_english_replay_ratio": 0.1,
+    "executed_sft_scale": "2k (2,000 examples — 100% human-written native CohereLabs/aya_dataset; 5k/10k synthetic mixes excluded to preserve native-written instruction purity)",
+    "executed_seed": 42,
+    "uncertainty_method": "Paired item-level bootstrap 95% CIs + exact two-sided McNemar tests (Belebele 900, Cls 498, NeCCo 670) + family-clustered bootstrap 95% CIs (30 homograph families)",
+    "executed_phase1_datasets": {
+      "cpt_nepali_primary": "HuggingFaceFW/fineweb-2 (npi_Deva — 49,183 docs / 15,000,976 words; 7.5M word lock after Phase 2 loss-elbow proof)",
+      "cpt_english_replay": "HuggingFaceFW/fineweb-edu (sample-10BT — exact 10.00% word share)",
+      "sft_2k_native": "CohereLabs/aya_dataset (nep — 2,000 native human-written examples)",
+      "rom_nat_calibration": [
+        "GitHub anynomousresearch/Data (NepaliXlit social media: 22,856 aligned pairs)",
+        "nirajandhakal/Devnagari-Romanized-Pair (509 aligned pairs)",
+        "Total calibrated: 26,065 valid aligned word pairs / 3,509 unique Devanagari words"
+      ],
+      "eval_benchmarks": [
+        "facebook/belebele (npi_Deva, n=900)",
+        "mteb/NepaliNewsClassification (n=498, raw + prior-calibrated)",
+        "allenai/ai2_arc ARC-Challenge (n=400, English retention)",
+        "Mezamenta-Nakama09/NeCCo (native Nepali cultural MCQ, n=670 Devanagari + n=298 human-typed Romanized)",
+        "Custom 30-family Homograph & Context Probe + 15 matched non-collision controls (n=180)"
+      ]
+    }
+  }
+}

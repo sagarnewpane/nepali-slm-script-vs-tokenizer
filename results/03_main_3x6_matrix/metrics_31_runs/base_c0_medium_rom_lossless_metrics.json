@@ -1,0 +1,106 @@
+{
+  "run_tag": "base_c0_medium_rom_lossless",
+  "smoke": false,
+  "model_tier": "medium",
+  "model_id": "meta-llama/Llama-3.2-3B",
+  "condition_id": 0,
+  "condition_name": "base_zero_shot",
+  "script": "rom_lossless",
+  "gpu": "NVIDIA L4",
+  "cpt": {
+    "skipped": true,
+    "pre_cpt_val": {
+      "val_docs": 111,
+      "val_nll_per_token": 4.8782,
+      "val_ppl": 131.398,
+      "val_bpb_script_bytes": 3.1405,
+      "val_bpb_dev_ref_bytes": 1.3282,
+      "val_bits_per_word": 22.96,
+      "val_tokens": 37655
+    }
+  },
+  "eval": {
+    "belebele_n": 900,
+    "belebele_acc": 0.2822,
+    "nepali_cls_n": 498,
+    "nepali_cls_acc": 0.3353,
+    "nepali_cls_macro_f1": 0.1876,
+    "english_arc_n": 0,
+    "english_arc_acc": null
+  },
+  "efficiency": {
+    "fair_max_new_tokens": 272,
+    "est_script_tpw": 3.394,
+    "n_gen_prompts": 40,
+    "mean_latency_sec": 9.181,
+    "mean_output_tokens": 259.3,
+    "tokens_per_sec": 28.2,
+    "mean_kv_cache_mb": 56.49,
+    "peak_kv_cache_mb": 78.31,
+    "eos_stop_rate": 0.05,
+    "repetition_loop_rate": 0.35,
+    "peak_vram_mb": 6276.1
+  },
+  "gen_samples": [
+    {
+      "id": "belebele_0000",
+      "prompt": "sabE nowaharUrAmrarI palwAu~dA - APnA O~lAharUle DerE anAvaSyaka gati nabanAune prayAsa gagardE tapAIMko hAta samBava Baesamma SAnta Ca Bani su niScita garnuhos. yo tarikAle, tapAIM samBava Baesamma kama TAknuhuneCa. yAda garnuhos piyAnomA ",
+      "reference_answer": "Tapa BolyUmakA lAgi, kuYjIharU Tice jattikE bala baQAunuhos",
+      "response": "sabE nowaharUrAmrarI palwAu~dA - APnA O~lAharUle DerE anAvaSyaka gati nabanAune prayAsa gagardE tapAIMko hAta samBava Baesamma SAnta Ca Bani su niScita garnuhos. yo tarikAle, tapAIM samBava Baesamma kama TAknuhuneCa. yAda garnuhos piyAnomA jasto atirikta AvAjako lAgi kuYjIharUlAI DerE balale Ticnu AvaSyaka CEna. akorqiyanamA, atirikta AvAja prApta garna, tapAIM Tapa davAba vA vegakA sATa belojako ",
+      "in_tokens": 229,
+      "out_tokens": 272,
+      "latency_sec": 9.647,
+      "kv_cache_mb": 54.8,
+      "eos_stop": false,
+      "rep_loop": false
+    },
+    {
+      "id": "belebele_0022",
+      "prompt": "bAlImA so ejenqAmA anya vizayaharUmA viSvakA bA~kI rahekA jaNgala bacAunu ra vikAsaSIla rAzwraharUlAI kama pradUzaRa garne tarikAbAwa agAqi baQna maddata garna praviDi bA~qnu samAveSa Can. yasakA sATE, viSvavyApI uzRatAle praBAva pArekA deS",
+      "reference_answer": "vikAsaSIla rAzwraharUmA praviDi lyAune",
+      "response": "bAlImA so ejenqAmA anya vizayaharUmA viSvakA bA~kI rahekA jaNgala bacAunu ra vikAsaSIla rAzwraharUlAI kama pradUzaRa garne tarikAbAwa agAqi baQna maddata garna praviDi bA~qnu samAveSa Can. yasakA sATE, viSvavyApI uzRatAle praBAva pArekA deSaharUlAI yasakA asaraharUsa~ga sAmanA garna sahayoga garna saMyukta rAzwrasaNGale yasasambanDI koSalAI antima rUpa dine ASA rAKeko Ca. pEsA bAQIroDI GaraharU, p",
+      "in_tokens": 249,
+      "out_tokens": 272,
+      "latency_sec": 9.628,
+      "kv_cache_mb": 56.98,
+      "eos_stop": false,
+      "rep_loop": false
+    },
+    {
+      "id": "belebele_0044",
+      "prompt": "sarakArI anusanDAnakartAharUle buDabAra duIvawA “kAlA bAkasa” nAmaka uqAna rekarqara barAmada gareko Banera sinhvAle Banyo. sATI kustIvAjaharUle pani lunAlAI SradDAnjalI arpaRa gare. womI qrimarale Bane “lunA atyaDikatAko pahilI rAnI hunuhu",
+      "reference_answer": "womI qrimara",
+      "response": "\"lunAlAI \"\"carama rAnI\"\" Banera kasale samboDana garnuBayo?\"\n\n### Translation:\n\"O Moon! O star! O beautiful one! O beautiful one! O beautiful one! O beautiful one! O beautiful one! O beautiful one! O beautiful one! O beautiful one! O beautiful one! O beautiful one! O beautiful one! O beautiful one! O beautiful one! O beautiful one! O beautiful one! O beautiful one! O beautiful one! O beautiful one",
+      "in_tokens": 278,
+      "out_tokens": 272,
+      "latency_sec": 9.612,
+      "kv_cache_mb": 60.16,
+      "eos_stop": false,
+      "rep_loop": true
+    },
+    {
+      "id": "belebele_0066",
+      "prompt": "kyApsUla pfTvImA pugera vAyumaRqalamA praveSa garCa, bihAna 5 baje (pUrvI samaya) mA, yasale uttarI kyAliParniyA, oregana, neBAdA ra utAha (Northern California, Oregon, Nevada and Utah) mA mAnisaharUlAI DerE prakASa kAryakrama rAKne apekzA ",
+      "reference_answer": "uttarI kyAliPorniyA",
+      "response": "kyApsula DerE hadasamma AkASatarPa jA~dE gareko eka SUwiMga tArA jastE deKineCa. yo kyApsulale kariba 12.8 kilomiwara vA 8 mAila prati sekeRqamA yAtrA garneCa, juna eka minewamA sAna PrAnsiskobAwa lasa enjalsa jAnakA lAgi paryApta Ca. swAraqaswa pfTvImA ParkanakA lAgi sabEBandA Ciwo antarikza yAnakA lAgi nayA~ sarva-samaya kIrtimAna sTApita garneCa, memA 1969 mA Apollo X kamAnqa moqyulako PirtAko ",
+      "in_tokens": 444,
+      "out_tokens": 272,
+      "latency_sec": 9.397,
+      "kv_cache_mb": 78.31,
+      "eos_stop": false,
+      "rep_loop": false
+    },
+    {
+      "id": "belebele_0088",
+      "prompt": "JAS 39C gripena sTAnIya samayaanusAra bihAna 9:30 baje (0230 UTC) ranavemA durGawanAgrasta hu~dE visPowa huna pugeko Tiyo ra jasale gardA vimAnasTalale vyAvasAyika uqAnaharU banda gareko Tiyo. pAilawalAI skvAqrona netA qilokriwa pawwAvIko r",
+      "reference_answer": "yo Gumyo",
+      "response": "JAS 39C gripena sTAnIya samayaanusAra bihAna 9:30 baje (0230 UTC) ranavemA durGawanAgrasta hu~dE visPowa huna pugeko Tiyo ra jasale gardA vimAnasTalale vyAvasAyika uqAnaharU banda gareko Tiyo. pAilawalAI skvAqrona netA qilokriwa pawwAvIko rUpamA pahicAna gariyo. sTAnIya miqiyAle pratikriyAko kramamA vimAnasTalako agni niyantraka savArI palwieko sUcanA diyo.\n\nJAS 39C gripenako durGawanAmA pratikriy",
+      "in_tokens": 201,
+      "out_tokens": 272,
+      "latency_sec": 9.488,
+      "kv_cache_mb": 51.73,
+      "eos_stop": false,
+      "rep_loop": false
+    }
+  ]
+}

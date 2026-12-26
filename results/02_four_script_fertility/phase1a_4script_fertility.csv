@@ -1,0 +1,4 @@
+tier,model,dev_base_tpw,dev_repaired_8k_tpw,rom_lossless_tpw,rom_std_tpw,rom_nat_tpw
+poor,HuggingFaceTB/SmolLM2-1.7B,7.792,1.827,3.759,3.141,3.105
+medium,meta-llama/Llama-3.2-3B,3.753,1.774,3.449,2.892,2.86
+good,google/gemma-3-1b-pt,2.216,1.564,3.258,2.592,2.567

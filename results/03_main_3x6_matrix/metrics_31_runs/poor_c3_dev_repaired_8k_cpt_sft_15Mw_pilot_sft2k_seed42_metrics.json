@@ -1,0 +1,323 @@
+{
+  "run_tag": "poor_c3_dev_repaired_8k_cpt_sft_sft2k_seed42",
+  "smoke": false,
+  "precision": "bf16_lora",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "model_tier": "poor",
+  "model_id": "HuggingFaceTB/SmolLM2-1.7B",
+  "condition_id": 3,
+  "condition_name": "dev_repaired_8k_cpt_sft",
+  "script": "devanagari",
+  "seed": 42,
+  "cpt_seed": 42,
+  "trainable_params": 153223168,
+  "total_params": 1880983552,
+  "mean_init_stats": {
+    "old_vocab_size": 49152,
+    "new_vocab_size": 57152,
+    "n_mean_initialized": 8000,
+    "n_fallback_mean": 0,
+    "avg_constituent_base_tokens": 5.87,
+    "tied_embeddings": true,
+    "in_emb_dtype": "torch.bfloat16",
+    "out_emb_dtype": "torch.bfloat16"
+  },
+  "cpt": {
+    "skipped": false,
+    "reused_checkpoint": false,
+    "cpt_ne_words": 15000976,
+    "cpt_en_words": 1666915,
+    "cpt_chunks": 26974,
+    "cpt_opt_steps": 842,
+    "cpt_tokens_seen": 27590656,
+    "cpt_tokens_per_sec": 7710.7,
+    "cpt_gpu_seconds": 3578.2,
+    "cpt_flops_est": 3.113854207493407e+17,
+    "pre_cpt_val": {
+      "val_docs": 111,
+      "val_nll_per_token": 9.4325,
+      "val_ppl": 12487.585,
+      "val_bpb_script_bytes": 1.3294,
+      "val_bpb_dev_ref_bytes": 1.3294,
+      "val_bits_per_word": 22.98,
+      "val_tokens": 19491
+    },
+    "post_cpt_val": {
+      "val_docs": 111,
+      "val_nll_per_token": 5.3778,
+      "val_ppl": 216.548,
+      "val_bpb_script_bytes": 0.7579,
+      "val_bpb_dev_ref_bytes": 0.7579,
+      "val_bits_per_word": 13.102,
+      "val_tokens": 19491
+    },
+    "loss_curve": [
+      {
+        "step": 1,
+        "loss": 8.9289
+      },
+      {
+        "step": 42,
+        "loss": 7.5329
+      },
+      {
+        "step": 84,
+        "loss": 6.5438
+      },
+      {
+        "step": 126,
+        "loss": 6.2041
+      },
+      {
+        "step": 168,
+        "loss": 5.7061
+      },
+      {
+        "step": 210,
+        "loss": 5.7124
+      },
+      {
+        "step": 252,
+        "loss": 5.562
+      },
+      {
+        "step": 294,
+        "loss": 5.207
+      },
+      {
+        "step": 336,
+        "loss": 4.982
+      },
+      {
+        "step": 378,
+        "loss": 5.0882
+      },
+      {
+        "step": 420,
+        "loss": 4.841
+      },
+      {
+        "step": 462,
+        "loss": 4.9521
+      },
+      {
+        "step": 504,
+        "loss": 5.1038
+      },
+      {
+        "step": 546,
+        "loss": 4.9535
+      },
+      {
+        "step": 588,
+        "loss": 5.0217
+      },
+      {
+        "step": 630,
+        "loss": 5.1362
+      },
+      {
+        "step": 672,
+        "loss": 4.7401
+      },
+      {
+        "step": 714,
+        "loss": 4.8673
+      },
+      {
+        "step": 756,
+        "loss": 4.7146
+      },
+      {
+        "step": 798,
+        "loss": 4.9038
+      },
+      {
+        "step": 840,
+        "loss": 5.0207
+      },
+      {
+        "step": 842,
+        "loss": 4.9365
+      }
+    ]
+  },
+  "sft": {
+    "sft_scale": "2k",
+    "sft_examples": 2000,
+    "sft_opt_steps": 375,
+    "sft_tokens_seen": 594348,
+    "sft_gpu_seconds": 276.6,
+    "loss_curve": [
+      {
+        "step": 1,
+        "loss": 5.6329
+      },
+      {
+        "step": 25,
+        "loss": 5.7828
+      },
+      {
+        "step": 50,
+        "loss": 5.3944
+      },
+      {
+        "step": 75,
+        "loss": 4.6367
+      },
+      {
+        "step": 100,
+        "loss": 5.0069
+      },
+      {
+        "step": 125,
+        "loss": 4.7659
+      },
+      {
+        "step": 150,
+        "loss": 4.028
+      },
+      {
+        "step": 175,
+        "loss": 4.0403
+      },
+      {
+        "step": 200,
+        "loss": 4.3729
+      },
+      {
+        "step": 225,
+        "loss": 4.4592
+      },
+      {
+        "step": 250,
+        "loss": 3.8524
+      },
+      {
+        "step": 275,
+        "loss": 3.8132
+      },
+      {
+        "step": 300,
+        "loss": 3.5279
+      },
+      {
+        "step": 325,
+        "loss": 3.2728
+      },
+      {
+        "step": 350,
+        "loss": 3.5989
+      },
+      {
+        "step": 375,
+        "loss": 3.2467
+      }
+    ],
+    "post_sft_val": {
+      "val_docs": 111,
+      "val_nll_per_token": 6.1883,
+      "val_ppl": 487.01,
+      "val_bpb_script_bytes": 0.8722,
+      "val_bpb_dev_ref_bytes": 0.8722,
+      "val_bits_per_word": 15.076,
+      "val_tokens": 19491
+    }
+  },
+  "eval": {
+    "belebele_n": 900,
+    "belebele_acc": 0.2756,
+    "nepali_cls_n": 498,
+    "nepali_cls_acc": 0.3313,
+    "nepali_cls_macro_f1": 0.1662,
+    "english_arc_n": 400,
+    "english_arc_acc": 0.4625
+  },
+  "hyperparams": {
+    "cpt_seq_len": 1024,
+    "sft_seq_len": 1024,
+    "cpt_lr": 0.0001,
+    "sft_lr": 0.0002,
+    "lora_r": 32,
+    "lora_alpha": 64,
+    "cpt_effective_batch": 32,
+    "sft_effective_batch": 16,
+    "sft_epochs": 3,
+    "cpt_max_words": 15000000
+  },
+  "saved_artifacts": [
+    "metrics.json",
+    "belebele_predictions.jsonl",
+    "nepali_cls_predictions.jsonl",
+    "arc_predictions.jsonl",
+    "gen_outputs.jsonl",
+    "checkpoint/"
+  ],
+  "efficiency": {
+    "fair_max_new_tokens": 160,
+    "est_script_tpw": 1.827,
+    "n_gen_prompts": 40,
+    "mean_latency_sec": 2.793,
+    "mean_output_tokens": 60.1,
+    "tokens_per_sec": 21.5,
+    "mean_kv_cache_mb": 38.91,
+    "peak_kv_cache_mb": 66.75,
+    "eos_stop_rate": 0.75,
+    "repetition_loop_rate": 0.25,
+    "peak_vram_mb": 6062.3
+  },
+  "gen_samples": [
+    {
+      "id": "belebele_0000",
+      "prompt": "सबै नोटहरूराम्ररी पल्टाउँदा - आफ्ना औँलाहरूले धेरै अनावश्यक गति नबनाउने प्रयास गगर्दै तपाईंको हात सम्भव भएसम्म शान्त छ भनि सु निश्चित गर्नुहोस्। यो तरिकाले, तपाईं सम्भव भएसम्म कम थाक्नुहुनेछ। याद गर्नुहोस् पियानोमा जस्तो अतिरिक्त आवाजको लाग",
+      "reference_answer": "थप भोल्यूमका लागि, कुञ्जीहरू थिचे जत्तिकै बल बढाउनुहोस्",
+      "response": "अकोर्डियोनेबो, तपाईं सचेतना र अकोर्डियनमा प्रयोग गर्न सक्नुहुन्छ। तपाईंले अकोर्डियनमा,तिआवाब वा वेगका साथ बेलोजको प्रयोग गर्नुहुन्छ।",
+      "out_tokens": 51,
+      "latency_sec": 2.444,
+      "eos_stop": true,
+      "rep_loop": false
+    },
+    {
+      "id": "belebele_0022",
+      "prompt": "बालीमा सो एजेन्डामा अन्य विषयहरूमा विश्वका बाँकी रहेका जङ्गल बचाउनु र विकासशील राष्ट्रहरूलाई कम प्रदूषण गर्ने तरिकाबाट अगाडि बढ्न मद्दत गर्न प्रविधि बाँड्नु समावेश छन्। यसका साथै, विश्वव्यापी उष्णताले प्रभाव पारेका देशहरूलाई यसका असरहरूसँग ",
+      "reference_answer": "विकासशील राष्ट्रहरूमा प्रविधि ल्याउने",
+      "response": "सङ्युक्त राष्ट्रसङ्घको लङ्गिलवार्मिंग कोष को लागि प्रयोग गर्ने छैन। यो कोषले आफ्नो लङ्गिलवार्मिंग को लागि प्रयोग गर्ने र फोहोर कम गर्न सक्छ।",
+      "out_tokens": 44,
+      "latency_sec": 2.023,
+      "eos_stop": true,
+      "rep_loop": false
+    },
+    {
+      "id": "belebele_0044",
+      "prompt": "सरकारी अनुसन्धानकर्ताहरूले बुधबार दुईवटा “काला बाकस” नामक उडान रेकर्डर बरामद गरेको भनेर सिन्ह्वाले भन्यो। साथी कुस्तीवाजहरूले पनि लुनालाई श्रद्धान्जली अर्पण गरे। टोमी ड्रिमरले भने “लुना अत्यधिकताको पहिली रानी हुनुहुन्थ्यो। मेरी पहिली प्रबन्",
+      "reference_answer": "टोमी ड्रिमर",
+      "response": "सीप र लुनालाई \"चरम रानी\" भनेर सम्बोधन गर्नुभयो।",
+      "out_tokens": 16,
+      "latency_sec": 0.779,
+      "eos_stop": true,
+      "rep_loop": false
+    },
+    {
+      "id": "belebele_0066",
+      "prompt": "क्याप्सूल पृथ्वीमा पुगेर वायुमण्डलमा प्रवेश गर्छ, बिहान 5 बजे (पूर्वी समय) मा, यसले उत्तरी क्यालिफर्निया, ओरेगन, नेभादा र उताह (Northern California, Oregon, Nevada and Utah) मा मानिसहरूलाई धेरै प्रकाश कार्यक्रम राख्ने अपेक्षा गरिन्छ। क्याप्",
+      "reference_answer": "उत्तरी क्यालिफोर्निया",
+      "response": "उत्तर:",
+      "out_tokens": 3,
+      "latency_sec": 0.205,
+      "eos_stop": true,
+      "rep_loop": false
+    },
+    {
+      "id": "belebele_0088",
+      "prompt": "JAS 39C ग्रिपेन स्थानीय समयअनुसार बिहान 9:30 बजे (0230 UTC) रनवेमा दुर्घटनाग्रस्त हुँदै विस्फोट हुन पुगेको थियो र जसले गर्दा विमानस्थलले व्यावसायिक उडानहरू बन्द गरेको थियो। पाइलटलाई स्क्वाड्रोन नेता डिलोक्रिट पट्टावीको रूपमा पहिचान गरियो। स",
+      "reference_answer": "यो घुम्यो",
+      "response": "सवारी टेलिको लागि, स्थानीय डिजिटल सवारी टेलिले पनि प्रयोग गरेर, वाष्पक्ष र स्वास्थ्यलाई बढावा दिन्छ।",
+      "out_tokens": 29,
+      "latency_sec": 1.391,
+      "eos_stop": true,
+      "rep_loop": false
+    }
+  ],
+  "total_job_seconds": 4381.5,
+  "est_modal_cost_usd_a100_40gb": 2.5559
+}

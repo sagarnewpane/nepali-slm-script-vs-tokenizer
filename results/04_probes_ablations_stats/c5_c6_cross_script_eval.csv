@@ -1,0 +1,3 @@
+model_label,train_script,test_script,val_bpb_dev_ref_bytes,belebele_acc,cls_macro_f1,necco_cross_acc,necco_human_typed_rom_acc,hom_coll_weak,hom_coll_strong,elapsed_s
+c5_trained_rom_std,rom_std,rom_nat,0.8835,0.2722,0.1644,0.2567,0.2383,0.5,0.6167,4630.0
+c6_trained_rom_nat,rom_nat,rom_std,0.6529,0.2978,0.1672,0.2985,0.2651,0.5,0.6333,1254.6

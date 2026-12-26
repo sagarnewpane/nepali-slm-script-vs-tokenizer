@@ -1,0 +1,5 @@
+label,script,gpu,n_prompts,mean_in_tok,mean_forced_gold_tok,p50_ttft_ms,p95_ttft_ms,p50_total_ms,p95_total_ms,mean_decode_ms,mean_actual_kv_mb,peak_actual_kv_mb,clean_inference_peak_vram_mb
+c2_dev_orig,devanagari,NVIDIA A100-SXM4-40GB,20,258.5,14.5,27.27,34.02,275.09,795.74,330.05,29.75,51.19,6993.2
+c3_repaired_FIXED,devanagari,NVIDIA A100-SXM4-40GB,20,124.3,8.0,26.95,28.55,161.19,376.48,170.08,14.37,22.42,7046.2
+naive_8k_FIXED,devanagari,NVIDIA A100-SXM4-40GB,20,223.1,12.2,27.5,29.85,253.97,682.06,277.96,25.63,44.62,7073.6
+c5_rom_std,rom_std,NVIDIA A100-SXM4-40GB,20,195.9,10.8,27.52,29.72,180.21,663.3,249.83,22.51,39.16,6967.6

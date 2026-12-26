@@ -1,0 +1,52 @@
+{
+  "sources": [
+    "GitHub anynomousresearch/Data (NepaliXlit social media): 22,856 aligned word pairs",
+    "nirajandhakal/Devnagari-Romanized-Pair: 509 aligned word pairs"
+  ],
+  "calibration_meta": {
+    "total_valid_pairs": 26065,
+    "calibrated_unique_dev_words": 3509,
+    "avg_variants_per_word": 1.154,
+    "multi_variant_words": 386,
+    "multi_variant_ratio": 0.11
+  },
+  "rule_probs": {
+    "chh_to_x": 0.55,
+    "chh_to_ch": 0.2187,
+    "ph_to_f": 0.55,
+    "bh_to_v": 0.55,
+    "sh_to_s": 0.2246,
+    "v_to_w": 0.55,
+    "v_to_b": 0.19,
+    "ksh_to_chh": 0.0,
+    "ksh_to_x": 0.0455,
+    "ch_to_c": 0.1757,
+    "th_to_t": 0.0401,
+    "dh_to_d": 0.249,
+    "kh_to_k": 0.0176,
+    "ndai_to_dai": 0.55,
+    "ns_to_s": 0.0,
+    "aharu_to_haru": 0.0,
+    "haru_to_hru": 0.0575,
+    "ama_to_ma": 0.1459,
+    "ako_to_ko": 0.1676,
+    "ale_to_le": 0.35,
+    "alai_to_lai": 0.355,
+    "abat_to_bata": 0.0,
+    "asamm_to_samma": 0.0,
+    "adekhi_to_dekhi": 0.0,
+    "ai_to_ei": 0.0326,
+    "i_to_ee": 0.0112,
+    "u_to_oo": 0.007,
+    "a_to_aa": 0.0425
+  },
+  "flores_eval_stats": {
+    "eval_dev_word_tokens": 18315,
+    "eval_dev_word_types": 7157,
+    "lexicon_hit_rate": 0.3922,
+    "diff_from_std_word_rate": 0.353,
+    "mean_spelling_entropy_bits": 0.438,
+    "mean_char_edit_dist_from_std": 0.5818,
+    "mean_norm_edit_dist_from_std": 0.0889
+  }
+}

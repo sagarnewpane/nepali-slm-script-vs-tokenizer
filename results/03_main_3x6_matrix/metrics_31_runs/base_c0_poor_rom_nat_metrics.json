@@ -1,0 +1,106 @@
+{
+  "run_tag": "base_c0_poor_rom_nat",
+  "smoke": false,
+  "model_tier": "poor",
+  "model_id": "HuggingFaceTB/SmolLM2-1.7B",
+  "condition_id": 0,
+  "condition_name": "base_zero_shot",
+  "script": "rom_nat",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "cpt": {
+    "skipped": true,
+    "pre_cpt_val": {
+      "val_docs": 111,
+      "val_nll_per_token": 4.8388,
+      "val_ppl": 126.323,
+      "val_bpb_script_bytes": 2.786,
+      "val_bpb_dev_ref_bytes": 1.1882,
+      "val_bits_per_word": 20.54,
+      "val_tokens": 33960
+    }
+  },
+  "eval": {
+    "belebele_n": 900,
+    "belebele_acc": 0.2611,
+    "nepali_cls_n": 498,
+    "nepali_cls_acc": 0.2631,
+    "nepali_cls_macro_f1": 0.2041,
+    "english_arc_n": 0,
+    "english_arc_acc": null
+  },
+  "efficiency": {
+    "fair_max_new_tokens": 247,
+    "est_script_tpw": 3.092,
+    "n_gen_prompts": 40,
+    "mean_latency_sec": 7.538,
+    "mean_output_tokens": 247.0,
+    "tokens_per_sec": 32.8,
+    "mean_kv_cache_mb": 91.32,
+    "peak_kv_cache_mb": 119.62,
+    "eos_stop_rate": 0.0,
+    "repetition_loop_rate": 0.55,
+    "peak_vram_mb": 3497.3
+  },
+  "gen_samples": [
+    {
+      "id": "belebele_0000",
+      "prompt": "sabai notaharuramrari paltaunda - afna aunlaharule dheraii aanavasyak gati nabanaune prayas gagardai tapainko haat samwav vyesama shanta cha vani su nishchit garnuhos. yo tarikale, tpai samwav vyesamma kam thaknuhunechha. yaad garnuhos piya",
+      "reference_answer": "thap wolyumaka lagi, kuynjiharu thiche jattikai ball badhaunuhos",
+      "response": "\nsabai notaharuramrari paltaunda - afna aunlaharule dheraii aanavasyak gati nabanaune prayas gagardai tapainko haat samwav vyesama shanta cha vani su nishchit garnuhos. yo tarikale, tpai samwav vyesamma kam thaknuhunechha. yaad garnuhos piyanoma jasto atirikta awajko lagi kuynjiharulei dherai ballle thichnu awashyak chhaina. akordiyanama, atirikta awaj prapta garna, tapai thap dawab wa begaka sath",
+      "in_tokens": 220,
+      "out_tokens": 247,
+      "latency_sec": 7.64,
+      "kv_cache_mb": 87.56,
+      "eos_stop": false,
+      "rep_loop": false
+    },
+    {
+      "id": "belebele_0022",
+      "prompt": "balima soo agendama anya wishayaharuma wishvaka banki raheka janggal bachaunu ra wikasashil rashtrahrulai kam pradushan garne tarikabat agadi badhna maddat garna prawidhi bandnu samawes chhan. yaska sathai, wisvavyapi ushnatle prabhava pare",
+      "reference_answer": "wikasasil rashtraharuma prawidi lyaune",
+      "response": "\nsangyukta rashtrasangghako global varming kosh keka lagy prayog garine chhaina?\n\n### Instruction:\n\nsangyukta rashtrasangghako global varming kosh keka lagy prayog garine chhaina?\n\n### Response:\n\nsangyukta rashtrasangghako global varming kosh keka lagy prayog garine chhaina?\n\n### Instruction:\n\nsangyukta rashtrasangghako global varming kosh keka lagy prayog garine chhaina?\n\n### Response:\n\nsangyukta",
+      "in_tokens": 226,
+      "out_tokens": 247,
+      "latency_sec": 7.627,
+      "kv_cache_mb": 88.69,
+      "eos_stop": false,
+      "rep_loop": true
+    },
+    {
+      "id": "belebele_0044",
+      "prompt": "sarakari anusandhanakartaharule budhabar dooivata “kala bakas” namak udan rekardar baramad gareko vaner sinhvale bhanyo. sathi kustivajaharule pani lunalai sraddhanjali arpan gare. tomi drimarle vne “luna atyadikatako pahili rani hunuhunthy",
+      "reference_answer": "tomi drimar",
+      "response": "\nsarakari anusandhanakartaharule budhabar dooivata “kala bakas” namak udan rekardar baramad gareko vaner sinhvale bhanyo. sathi kustivajaharule pani lunalai sraddhanjali arpan gare. tomi drimarle vne “luna atyadikatako pahili rani hunuhunthyo. meri pahili prabandhaka. dui chandramako ratama luna bitnubhayo. uha jastai dherei advitiya. baliyi mahila.” dastin “goldasta” raanalsale tippani gare ki “l",
+      "in_tokens": 259,
+      "out_tokens": 247,
+      "latency_sec": 7.706,
+      "kv_cache_mb": 94.88,
+      "eos_stop": false,
+      "rep_loop": false
+    },
+    {
+      "id": "belebele_0066",
+      "prompt": "kyapsul prithwima puger vayumandalama prabesh garchha, bihan 5 baje (purwi samaya) ma, yesle uttari kyalifarniya, oregan, nebada ra utah (Northern California, Oregon, Nevada and Utah) ma manishrulai dherai prakash karyakram rakhne apeksa ga",
+      "reference_answer": "uttari kyaaliforniya",
+      "response": "\nkyapsul prithwima puger vayumandalama prabesh garchha, bihan 5 baje (purwi samaya) ma, yesle uttari kyalifarniya, oregan, nebada ra utah (Northern California, Oregon, Nevada and Utah) ma manishrulai dherai prakash karyakram rakhne apeksa garinchha. kyapsul dherei hadasamma akashatarfa jandai gareko ek suting tara jastai dekhinechha. yo kyapsulle kaarib 12.8 kilomitaar wa 8 mail prati sekendama ya",
+      "in_tokens": 391,
+      "out_tokens": 247,
+      "latency_sec": 7.671,
+      "kv_cache_mb": 119.62,
+      "eos_stop": false,
+      "rep_loop": false
+    },
+    {
+      "id": "belebele_0088",
+      "prompt": "JAS 39C gripen sthaniy samayaanusar bhihan 9:30 baje (0230 UTC) ranavema durghaatanagrasta hudai visphot hun pugeko thio ra jasle garda wimanasthalle vyavasayik udaanaharu banda gareko thiyo. pailatalai skwadron neta dilokrit pattaviko rupa",
+      "reference_answer": "yo ghumyo",
+      "response": "\nJAS 39C gripenako durghatanama pratikriya dine agni yantralai k vo?\n\n### Instruction:\n\nJAS 39C gripenako durghatanama pratikriya dine agni yantralai k vo?\n\n### Response:\n\nJAS 39C gripenako durghatanama pratikriya dine agni yantralai k vo?\n\n### Instruction:\n\nJAS 39C gripenako durghatanama pratikriya dine agni yantralai k vo?\n\n### Response:\n\nJAS 39C gripenako durghatanama pratikriya dine agni yantr",
+      "in_tokens": 189,
+      "out_tokens": 247,
+      "latency_sec": 7.535,
+      "kv_cache_mb": 81.75,
+      "eos_stop": false,
+      "rep_loop": true
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "phase1_data/romanizer.py": {
+    "bytes": 28664,
+    "sha256": "6036a30b2a75f45d03fe2e6843c3a09fef1cb3d448200dbff50a367a745f0f9c"
+  },
+  "modal_phase4b_fix.py": {
+    "bytes": 89177,
+    "sha256": "2e8e35223b86547eadf0008a30b307efe729ec99de9415c27e08baf9f2dc1f85"
+  },
+  "phase1_outputs/rom_nat_calibration.json": {
+    "bytes": 145186,
+    "sha256": "7c575dc317561108b1914a53acfd0b12abfb583d04cc1ff0e1069efff6ac68f8"
+  },
+  "step0_outputs/repaired_tokenizers/meta-llama__Llama-3.2-3B_ne_repaired_+8000_FIXED_v2.json": {
+    "bytes": 8676291,
+    "sha256": "77b11c2a28c99371220bc27247d45cab51bbe74a12feef609d29b3da3ddc905f"
+  },
+  "phase4_supplemental/meta-llama__Llama-3.2-3B_ne_NAIVE_+8000_FIXED_v2.json": {
+    "bytes": 8508852,
+    "sha256": "948873524ec83e9d6b16a11e836f686199a00a4f8bc497bcb9c5fcb0022de15c"
+  },
+  "phase1_outputs/datasets/eval/belebele_npi_4scripts.jsonl": {
+    "bytes": 3747913,
+    "sha256": "61fd8a7ed656ba7d43ee42dd3a6ad144977034862f389b1219a122caf7729aca"
+  },
+  "phase1_outputs/datasets/eval/nepali_cls_4scripts.jsonl": {
+    "bytes": 691995,
+    "sha256": "6cb48f23746ced11cd639c6e3fc93e2fba4d7148d7d271702b290827af14e97a"
+  },
+  "phase1_outputs/datasets/eval/english_retention_arc400.jsonl": {
+    "bytes": 142577,
+    "sha256": "6cc2930805bd93f0de396afb8d2d4410115c30a0d272a2907cddabf0b22af810"
+  },
+  "phase4_supplemental/homograph_probe_dataset.jsonl": {
+    "bytes": 87016,
+    "sha256": "c712aeb1246a5ba2afb2a0b81e0974a55530ff59406070307f91d7cd542f68aa"
+  }
+}

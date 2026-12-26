@@ -1,0 +1,106 @@
+{
+  "run_tag": "base_c0_good_rom_lossless",
+  "smoke": false,
+  "model_tier": "good",
+  "model_id": "google/gemma-3-1b-pt",
+  "condition_id": 0,
+  "condition_name": "base_zero_shot",
+  "script": "rom_lossless",
+  "gpu": "NVIDIA L4",
+  "cpt": {
+    "skipped": true,
+    "pre_cpt_val": {
+      "val_docs": 111,
+      "val_nll_per_token": 5.6862,
+      "val_ppl": 294.761,
+      "val_bpb_script_bytes": 3.3839,
+      "val_bpb_dev_ref_bytes": 1.4312,
+      "val_bits_per_word": 24.74,
+      "val_tokens": 34808
+    }
+  },
+  "eval": {
+    "belebele_n": 900,
+    "belebele_acc": 0.2689,
+    "nepali_cls_n": 498,
+    "nepali_cls_acc": 0.3996,
+    "nepali_cls_macro_f1": 0.312,
+    "english_arc_n": 0,
+    "english_arc_acc": null
+  },
+  "efficiency": {
+    "fair_max_new_tokens": 253,
+    "est_script_tpw": 3.158,
+    "n_gen_prompts": 40,
+    "mean_latency_sec": 17.444,
+    "mean_output_tokens": 253.0,
+    "tokens_per_sec": 14.5,
+    "mean_kv_cache_mb": 12.65,
+    "peak_kv_cache_mb": 17.06,
+    "eos_stop_rate": 0.0,
+    "repetition_loop_rate": 0.6,
+    "peak_vram_mb": 1962.0
+  },
+  "gen_samples": [
+    {
+      "id": "belebele_0000",
+      "prompt": "sabE nowaharUrAmrarI palwAu~dA - APnA O~lAharUle DerE anAvaSyaka gati nabanAune prayAsa gagardE tapAIMko hAta samBava Baesamma SAnta Ca Bani su niScita garnuhos. yo tarikAle, tapAIM samBava Baesamma kama TAknuhuneCa. yAda garnuhos piyAnomA ",
+      "reference_answer": "Tapa BolyUmakA lAgi, kuYjIharU Tice jattikE bala baQAunuhos",
+      "response": "AnucCedanusAra,\n\nThe above question is a very good example of the use of the word \"sAta\" in the sense of \"the one who is the cause of all things\".\n\nThe word \"sAta\" is used in the sense of \"the one who is the cause of all things\" in the following verses of the Bhagavad Gita:\n\n\"sAta~dEna~dEna~dEna~dEna~dEna~dEna~dEna~dEna~dEna~dEna~dEna~dEna~dEna~dEna~dEna~dEna~dEna~dEna~dEna~dEna~dEna~dEna~dEna~dEn",
+      "in_tokens": 214,
+      "out_tokens": 253,
+      "latency_sec": 17.464,
+      "kv_cache_mb": 11.86,
+      "eos_stop": false,
+      "rep_loop": true
+    },
+    {
+      "id": "belebele_0022",
+      "prompt": "bAlImA so ejenqAmA anya vizayaharUmA viSvakA bA~kI rahekA jaNgala bacAunu ra vikAsaSIla rAzwraharUlAI kama pradUzaRa garne tarikAbAwa agAqi baQna maddata garna praviDi bA~qnu samAveSa Can. yasakA sATE, viSvavyApI uzRatAle praBAva pArekA deS",
+      "reference_answer": "vikAsaSIla rAzwraharUmA praviDi lyAune",
+      "response": "bAlImA so ejenqAmA anya vizayaharUmA viSvakA bA~kI rahekA jaNgala bacAunu ra vikAsaSIla rAzwraharUlAI kama pradUzaRa garne tarikAbAwa agAqi baQna maddata garna praviDi bA~qnu samAveSa Can. yasakA sATE, viSvavyApI uzRatAle praBAva pArekA deSaharUlAI yasakA asaraharUsa~ga sAmanA garna sahayoga garna saMyukta rAzwrasaNGale yasasambanDI koSalAI antima rUpa dine ASA rAKeko Ca. pEsA bAQIroDI GaraharU, p",
+      "in_tokens": 235,
+      "out_tokens": 253,
+      "latency_sec": 17.475,
+      "kv_cache_mb": 12.39,
+      "eos_stop": false,
+      "rep_loop": false
+    },
+    {
+      "id": "belebele_0044",
+      "prompt": "sarakArI anusanDAnakartAharUle buDabAra duIvawA “kAlA bAkasa” nAmaka uqAna rekarqara barAmada gareko Banera sinhvAle Banyo. sATI kustIvAjaharUle pani lunAlAI SradDAnjalI arpaRa gare. womI qrimarale Bane “lunA atyaDikatAko pahilI rAnI hunuhu",
+      "reference_answer": "womI qrimara",
+      "response": "sATI banera kasale samboDana garnuBayo?\n\n### Instruction:\nsATI banera kasale samboDana garnuBayo?\n\n### Response:\nsATI banera kasale samboDana garnuBayo?\n\n### Instruction:\nsATI banera kasale samboDana garnuBayo?\n\n### Response:\nsATI banera kasale samboDana garnuBayo?\n\n### Instruction:\nsATI banera kasale samboDana garnuBayo?\n\n### Response:\nsATI banera kasale samboDana garnuBayo?\n\n### Instruction:\nsAT",
+      "in_tokens": 260,
+      "out_tokens": 253,
+      "latency_sec": 17.568,
+      "kv_cache_mb": 13.03,
+      "eos_stop": false,
+      "rep_loop": true
+    },
+    {
+      "id": "belebele_0066",
+      "prompt": "kyApsUla pfTvImA pugera vAyumaRqalamA praveSa garCa, bihAna 5 baje (pUrvI samaya) mA, yasale uttarI kyAliParniyA, oregana, neBAdA ra utAha (Northern California, Oregon, Nevada and Utah) mA mAnisaharUlAI DerE prakASa kAryakrama rAKne apekzA ",
+      "reference_answer": "uttarI kyAliPorniyA",
+      "response": "“yo narDarnauttarI kyAliPorniyAko paScimI tawamA sarCa ra kyAliPorniyAbAwa maDya oregana hu~dE neBAqA ra IqAho hu~dE yuwAko AkASamA ujyAlo pArneCa”, swAraqaswa pariyojanA prabanDaka wama qaksabarIle Bane.\n\nyo narDarnauttarI kyAliPorniyAko paScimI tawamA sarCa ra kyAliPorniyAbAwa maDya oregana hu~dE neBAqA ra IqAho hu~dE yuwAko AkASamA ujyAlo pArneCa”, swAraqaswa pariyojanA prabanDaka wama qaksabar",
+      "in_tokens": 419,
+      "out_tokens": 253,
+      "latency_sec": 17.358,
+      "kv_cache_mb": 17.06,
+      "eos_stop": false,
+      "rep_loop": true
+    },
+    {
+      "id": "belebele_0088",
+      "prompt": "JAS 39C gripena sTAnIya samayaanusAra bihAna 9:30 baje (0230 UTC) ranavemA durGawanAgrasta hu~dE visPowa huna pugeko Tiyo ra jasale gardA vimAnasTalale vyAvasAyika uqAnaharU banda gareko Tiyo. pAilawalAI skvAqrona netA qilokriwa pawwAvIko r",
+      "reference_answer": "yo Gumyo",
+      "response": "JAS 39C gripenako durGawanAmA pratikriyA dine agni yantralAI ke Bayo?\n\n### Instruction:\nJAS 39C gripenako durGawanAmA pratikriyA dine agni yantralAI ke Bayo?\n\n### Response:\nJAS 39C gripenako durGawanAmA pratikriyA dine agni yantralAI ke Bayo?\n\n### Instruction:\nJAS 39C gripenako durGawanAmA pratikriyA dine agni yantralAI ke Bayo?\n\n### Response:\nJAS 39C gripenako durGawanAmA pratikriyA dine agni yan",
+      "in_tokens": 192,
+      "out_tokens": 253,
+      "latency_sec": 17.566,
+      "kv_cache_mb": 11.3,
+      "eos_stop": false,
+      "rep_loop": true
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "run_tag": "good_c6_rom_nat_cpt_sft_7p5Mw_sft2k_seed42",
+  "smoke": false,
+  "precision": "bf16_lora",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "model_tier": "good",
+  "model_id": "google/gemma-3-1b-pt",
+  "condition_id": 6,
+  "condition_name": "rom_nat_cpt_sft",
+  "script": "rom_nat",
+  "seed": 42,
+  "cpt_seed": 42,
+  "trainable_params": 328081408,
+  "total_params": 1327967360,
+  "mean_init_stats": {},
+  "cpt": {
+    "skipped": false,
+    "reused_checkpoint": true,
+    "cpt_ne_words": 7500114,
+    "cpt_en_words": 833512,
+    "cpt_chunks": 18868,
+    "cpt_opt_steps": 589,
+    "cpt_tokens_seen": 19300352,
+    "cpt_tokens_per_sec": 7807.1,
+    "cpt_gpu_seconds": 2472.1,
+    "cpt_flops_est": 1.5378142495506432e+17,
+    "pre_cpt_val": {
+      "val_docs": 111,
+      "val_nll_per_token": 6.1364,
+      "val_ppl": 462.386,
+      "val_bpb_script_bytes": 2.9064,
+      "val_bpb_dev_ref_bytes": 1.2396,
+      "val_bits_per_word": 21.427,
+      "val_tokens": 27936
+    },
+    "post_cpt_val": {
+      "val_docs": 111,
+      "val_nll_per_token": 3.4053,
+      "val_ppl": 30.124,
+      "val_bpb_script_bytes": 1.6128,
+      "val_bpb_dev_ref_bytes": 0.6879,
+      "val_bits_per_word": 11.891,
+      "val_tokens": 27936
+    },
+    "loss_curve": [
+      {
+        "step": 1,
+        "loss": 6.5945
+      },
+      {
+        "step": 29,
+        "loss": 4.8127
+      },
+      {
+        "step": 58,
+        "loss": 4.1257
+      },
+      {
+        "step": 87,
+        "loss": 3.8332
+      },
+      {
+        "step": 116,
+        "loss": 3.808
+      },
+      {
+        "step": 145,
+        "loss": 3.5851
+      },
+      {
+        "step": 174,
+        "loss": 3.4755
+      },
+      {
+        "step": 203,
+        "loss": 3.406
+      },
+      {
+        "step": 232,
+        "loss": 3.4049
+      },
+      {
+        "step": 261,
+        "loss": 3.4504
+      },
+      {
+        "step": 290,
+        "loss": 3.3326
+      },
+      {
+        "step": 319,
+        "loss": 3.2087
+      },
+      {
+        "step": 348,
+        "loss": 3.3166
+      },
+      {
+        "step": 377,
+        "loss": 3.1442
+      },
+      {
+        "step": 406,
+        "loss": 3.2819
+      },
+      {
+        "step": 435,
+        "loss": 3.3042
+      },
+      {
+        "step": 464,
+        "loss": 3.2134
+      },
+      {
+        "step": 493,
+        "loss": 3.3043
+      },
+      {
+        "step": 522,
+        "loss": 3.1323
+      },
+      {
+        "step": 551,
+        "loss": 3.2191
+      },
+      {
+        "step": 580,
+        "loss": 3.2233
+      },
+      {
+        "step": 589,
+        "loss": 3.2293
+      }
+    ]
+  },
+  "sft": {
+    "sft_scale": "2k",
+    "sft_examples": 2000,
+    "sft_opt_steps": 375,
+    "sft_tokens_seen": 845418,
+    "sft_gpu_seconds": 823.6,
+    "loss_curve": [
+      {
+        "step": 1,
+        "loss": 3.3949
+      },
+      {
+        "step": 50,
+        "loss": 3.0213
+      },
+      {
+        "step": 100,
+        "loss": 2.6955
+      },
+      {
+        "step": 150,
+        "loss": 2.5411
+      },
+      {
+        "step": 200,
+        "loss": 2.8714
+      },
+      {
+        "step": 250,
+        "loss": 2.8338
+      },
+      {
+        "step": 300,
+        "loss": 2.1905
+      },
+      {
+        "step": 350,
+        "loss": 2.1857
+      },
+      {
+        "step": 375,
+        "loss": 1.7877
+      }
+    ],
+    "post_sft_val": {
+      "val_docs": 111,
+      "val_nll_per_token": 3.7391,
+      "val_ppl": 42.062,
+      "val_bpb_script_bytes": 1.771,
+      "val_bpb_dev_ref_bytes": 0.7553,
+      "val_bits_per_word": 13.057,
+      "val_tokens": 27936
+    }
+  },
+  "eval": {
+    "belebele_n": 900,
+    "belebele_acc": 0.2711,
+    "nepali_cls_n": 498,
+    "nepali_cls_acc": 0.2972,
+    "nepali_cls_macro_f1": 0.2188,
+    "english_arc_n": 400,
+    "english_arc_acc": 0.415
+  },
+  "efficiency": {
+    "fair_max_new_tokens": 204,
+    "est_script_tpw": 2.555,
+    "n_gen_prompts": 40,
+    "mean_latency_sec": 5.863,
+    "mean_output_tokens": 56.6,
+    "tokens_per_sec": 9.6,
+    "mean_kv_cache_mb": 6.52,
+    "peak_kv_cache_mb": 11.5,
+    "eos_stop_rate": 0.9,
+    "repetition_loop_rate": 0.125,
+    "peak_vram_mb": 4038.2
+  },
+  "gen_samples": [
+    {
+      "id": "belebele_0000",
+      "prompt": "sabai notaharuramrari paltaunda - afna aunlaharule dheraii aanavasyak gati nabanaune prayas gagardai tapainko haat samwav vyesama shanta cha vani su nishchit garnuhos. yo tarikale, tpai samwav vyesamma kam thaknuhunechha. yaad garnuhos piya",
+      "reference_answer": "thap wolyumaka lagi, kuynjiharu thiche jattikai ball badhaunuhos",
+      "response": "anuchxedanusar, akordiyon bajaune sabaibhanda ramrosaga kunai sujhab nai thaa thiyo. yesle akordiyonako awaj thap garna, dherai ballaharu thichna ra dherai awajaharu prapta garna sakchha.",
+      "in_tokens": 184,
+      "out_tokens": 69,
+      "latency_sec": 7.16,
+      "kv_cache_mb": 6.42,
+      "eos_stop": true,
+      "rep_loop": false
+    },
+    {
+      "id": "belebele_0022",
+      "prompt": "balima soo agendama anya wishayaharuma wishvaka banki raheka janggal bachaunu ra wikasashil rashtrahrulai kam pradushan garne tarikabat agadi badhna maddat garna prawidhi bandnu samawes chhan. yaska sathai, wisvavyapi ushnatle prabhava pare",
+      "reference_answer": "wikasasil rashtraharuma prawidi lyaune",
+      "response": "sangyukta rashtrasangghale sanghiy warming koshalai prayog garnechha. yesma sanghiy barming kosh, bidesi barming kosh, ra bidesi barming kosh jasta koshaharu samawesh hunchhan.",
+      "in_tokens": 189,
+      "out_tokens": 61,
+      "latency_sec": 6.221,
+      "kv_cache_mb": 6.35,
+      "eos_stop": true,
+      "rep_loop": false
+    },
+    {
+      "id": "belebele_0044",
+      "prompt": "sarakari anusandhanakartaharule budhabar dooivata “kala bakas” namak udan rekardar baramad gareko vaner sinhvale bhanyo. sathi kustivajaharule pani lunalai sraddhanjali arpan gare. tomi drimarle vne “luna atyadikatako pahili rani hunuhunthy",
+      "reference_answer": "tomi drimar",
+      "response": "luna charam ra charam rani hun.",
+      "in_tokens": 213,
+      "out_tokens": 12,
+      "latency_sec": 1.242,
+      "kv_cache_mb": 5.71,
+      "eos_stop": true,
+      "rep_loop": false
+    },
+    {
+      "id": "belebele_0066",
+      "prompt": "kyapsul prithwima puger vayumandalama prabesh garchha, bihan 5 baje (purwi samaya) ma, yesle uttari kyalifarniya, oregan, nebada ra utah (Northern California, Oregon, Nevada and Utah) ma manishrulai dherai prakash karyakram rakhne apeksa ga",
+      "reference_answer": "uttari kyaaliforniya",
+      "response": "staradastako spesakraphtako battiharu pahile kaha dekhine chan?",
+      "in_tokens": 340,
+      "out_tokens": 20,
+      "latency_sec": 2.085,
+      "kv_cache_mb": 9.14,
+      "eos_stop": true,
+      "rep_loop": false
+    },
+    {
+      "id": "belebele_0088",
+      "prompt": "JAS 39C gripen sthaniy samayaanusar bhihan 9:30 baje (0230 UTC) ranavema durghaatanagrasta hudai visphot hun pugeko thio ra jasle garda wimanasthalle vyavasayik udaanaharu banda gareko thiyo. pailatalai skwadron neta dilokrit pattaviko rupa",
+      "reference_answer": "yo ghumyo",
+      "response": "gripenako durghatanama pratikriya dine agni yantralai \"satyama\" gripenako agni yantrama thiyo.",
+      "in_tokens": 164,
+      "out_tokens": 34,
+      "latency_sec": 3.523,
+      "kv_cache_mb": 5.03,
+      "eos_stop": true,
+      "rep_loop": false
+    }
+  ],
+  "total_job_seconds": 1858.2,
+  "hyperparams": {
+    "cpt_lr": 0.0001,
+    "sft_lr": 0.0001,
+    "sft_emb_lr": 2e-05,
+    "lora_r": 32,
+    "lora_alpha": 64,
+    "cpt_max_words": 7500000
+  }
+}

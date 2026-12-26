@@ -1,0 +1,300 @@
+{
+  "run_tag": "good_c3_dev_repaired_8k_cpt_sft_7p5Mw_sft2k_seed42",
+  "smoke": false,
+  "precision": "bf16_lora",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "model_tier": "good",
+  "model_id": "google/gemma-3-1b-pt",
+  "condition_id": 3,
+  "condition_name": "dev_repaired_8k_cpt_sft",
+  "script": "devanagari",
+  "seed": 42,
+  "cpt_seed": 42,
+  "trainable_params": 337371136,
+  "total_params": 1346546816,
+  "mean_init_stats": {
+    "old_vocab_size": 262144,
+    "new_vocab_size": 270145,
+    "n_mean_initialized": 7999,
+    "n_fallback_mean": 65,
+    "avg_constituent_base_tokens": 2.39,
+    "tied_embeddings": true,
+    "in_emb_dtype": "torch.bfloat16",
+    "out_emb_dtype": "torch.bfloat16"
+  },
+  "cpt": {
+    "skipped": false,
+    "reused_checkpoint": false,
+    "cpt_ne_words": 7500114,
+    "cpt_en_words": 833512,
+    "cpt_chunks": 11936,
+    "cpt_opt_steps": 373,
+    "cpt_tokens_seen": 12222464,
+    "cpt_tokens_per_sec": 7943.5,
+    "cpt_gpu_seconds": 1538.7,
+    "cpt_flops_est": 9.874871989724774e+16,
+    "pre_cpt_val": {
+      "val_docs": 111,
+      "val_nll_per_token": 6.5374,
+      "val_ppl": 690.523,
+      "val_bpb_script_bytes": 0.8125,
+      "val_bpb_dev_ref_bytes": 0.8125,
+      "val_bits_per_word": 14.046,
+      "val_tokens": 17189
+    },
+    "post_cpt_val": {
+      "val_docs": 111,
+      "val_nll_per_token": 4.2277,
+      "val_ppl": 68.56,
+      "val_bpb_script_bytes": 0.5255,
+      "val_bpb_dev_ref_bytes": 0.5255,
+      "val_bits_per_word": 9.083,
+      "val_tokens": 17189
+    },
+    "loss_curve": [
+      {
+        "step": 1,
+        "loss": 7.3196
+      },
+      {
+        "step": 25,
+        "loss": 5.0292
+      },
+      {
+        "step": 50,
+        "loss": 4.5264
+      },
+      {
+        "step": 75,
+        "loss": 4.3173
+      },
+      {
+        "step": 100,
+        "loss": 4.2465
+      },
+      {
+        "step": 125,
+        "loss": 4.1717
+      },
+      {
+        "step": 150,
+        "loss": 3.9118
+      },
+      {
+        "step": 175,
+        "loss": 3.9876
+      },
+      {
+        "step": 200,
+        "loss": 4.0005
+      },
+      {
+        "step": 225,
+        "loss": 4.1142
+      },
+      {
+        "step": 250,
+        "loss": 3.8074
+      },
+      {
+        "step": 275,
+        "loss": 4.0213
+      },
+      {
+        "step": 300,
+        "loss": 3.9589
+      },
+      {
+        "step": 325,
+        "loss": 3.7851
+      },
+      {
+        "step": 350,
+        "loss": 3.8949
+      },
+      {
+        "step": 373,
+        "loss": 3.9096
+      }
+    ]
+  },
+  "sft": {
+    "sft_scale": "2k",
+    "sft_examples": 2000,
+    "sft_opt_steps": 375,
+    "sft_tokens_seen": 518967,
+    "sft_gpu_seconds": 317.2,
+    "loss_curve": [
+      {
+        "step": 1,
+        "loss": 3.8284
+      },
+      {
+        "step": 25,
+        "loss": 4.1764
+      },
+      {
+        "step": 50,
+        "loss": 3.3666
+      },
+      {
+        "step": 75,
+        "loss": 3.6913
+      },
+      {
+        "step": 100,
+        "loss": 3.7049
+      },
+      {
+        "step": 125,
+        "loss": 3.4642
+      },
+      {
+        "step": 150,
+        "loss": 2.8582
+      },
+      {
+        "step": 175,
+        "loss": 3.4432
+      },
+      {
+        "step": 200,
+        "loss": 3.2553
+      },
+      {
+        "step": 225,
+        "loss": 3.5413
+      },
+      {
+        "step": 250,
+        "loss": 3.1738
+      },
+      {
+        "step": 275,
+        "loss": 3.4555
+      },
+      {
+        "step": 300,
+        "loss": 1.9405
+      },
+      {
+        "step": 325,
+        "loss": 2.7656
+      },
+      {
+        "step": 350,
+        "loss": 2.8826
+      },
+      {
+        "step": 375,
+        "loss": 3.5331
+      }
+    ],
+    "post_sft_val": {
+      "val_docs": 111,
+      "val_nll_per_token": 4.5651,
+      "val_ppl": 96.069,
+      "val_bpb_script_bytes": 0.5674,
+      "val_bpb_dev_ref_bytes": 0.5674,
+      "val_bits_per_word": 9.808,
+      "val_tokens": 17189
+    }
+  },
+  "eval": {
+    "belebele_n": 900,
+    "belebele_acc": 0.3078,
+    "nepali_cls_n": 498,
+    "nepali_cls_acc": 0.3434,
+    "nepali_cls_macro_f1": 0.1877,
+    "english_arc_n": 400,
+    "english_arc_acc": 0.425
+  },
+  "hyperparams": {
+    "cpt_seq_len": 1024,
+    "sft_seq_len": 1024,
+    "cpt_lr": 0.0001,
+    "sft_lr": 0.0001,
+    "sft_emb_lr": 2e-05,
+    "lora_r": 32,
+    "lora_alpha": 64,
+    "cpt_effective_batch": 32,
+    "sft_effective_batch": 16,
+    "sft_epochs": 3,
+    "cpt_max_words": 7500000
+  },
+  "saved_artifacts": [
+    "metrics.json",
+    "belebele_predictions.jsonl",
+    "nepali_cls_predictions.jsonl",
+    "arc_predictions.jsonl",
+    "gen_outputs.jsonl",
+    "checkpoint/"
+  ],
+  "efficiency": {
+    "fair_max_new_tokens": 160,
+    "est_script_tpw": 1.564,
+    "n_gen_prompts": 40,
+    "mean_latency_sec": 2.949,
+    "mean_output_tokens": 43.0,
+    "tokens_per_sec": 14.6,
+    "mean_kv_cache_mb": 4.32,
+    "peak_kv_cache_mb": 8.33,
+    "eos_stop_rate": 0.9,
+    "repetition_loop_rate": 0.125,
+    "peak_vram_mb": 8164.4
+  },
+  "gen_samples": [
+    {
+      "id": "belebele_0000",
+      "prompt": "सबै नोटहरूराम्ररी पल्टाउँदा - आफ्ना औँलाहरूले धेरै अनावश्यक गति नबनाउने प्रयास गगर्दै तपाईंको हात सम्भव भएसम्म शान्त छ भनि सु निश्चित गर्नुहोस्। यो तरिकाले, तपाईं सम्भव भएसम्म कम थाक्नुहुनेछ। याद गर्नुहोस् पियानोमा जस्तो अतिरिक्त आवाजको लाग",
+      "reference_answer": "थप भोल्यूमका लागि, कुञ्जीहरू थिचे जत्तिकै बल बढाउनुहोस्",
+      "response": "अकोर्डियनमा अतिरिक्त आवाज प्राप्त गर्न, तपाईं अकोर्डियनमा थप दवाब वा वेगका साथ बेलोजको प्रयोग गर्नुहुन्छ।",
+      "out_tokens": 31,
+      "latency_sec": 2.195,
+      "eos_stop": true,
+      "rep_loop": false
+    },
+    {
+      "id": "belebele_0022",
+      "prompt": "बालीमा सो एजेन्डामा अन्य विषयहरूमा विश्वका बाँकी रहेका जङ्गल बचाउनु र विकासशील राष्ट्रहरूलाई कम प्रदूषण गर्ने तरिकाबाट अगाडि बढ्न मद्दत गर्न प्रविधि बाँड्नु समावेश छन्। यसका साथै, विश्वव्यापी उष्णताले प्रभाव पारेका देशहरूलाई यसका असरहरूसँग ",
+      "reference_answer": "विकासशील राष्ट्रहरूमा प्रविधि ल्याउने",
+      "response": "सङ्युक्त राष्ट्रसंघको ग्लोबल वार्मिंग कोषले पैसा बाँड्नु समावेश छैन।",
+      "out_tokens": 19,
+      "latency_sec": 1.31,
+      "eos_stop": true,
+      "rep_loop": false
+    },
+    {
+      "id": "belebele_0044",
+      "prompt": "सरकारी अनुसन्धानकर्ताहरूले बुधबार दुईवटा “काला बाकस” नामक उडान रेकर्डर बरामद गरेको भनेर सिन्ह्वाले भन्यो। साथी कुस्तीवाजहरूले पनि लुनालाई श्रद्धान्जली अर्पण गरे। टोमी ड्रिमरले भने “लुना अत्यधिकताको पहिली रानी हुनुहुन्थ्यो। मेरी पहिली प्रबन्",
+      "reference_answer": "टोमी ड्रिमर",
+      "response": "लुनालाई \"चरम रानी\" भनेर सन् १८९ मा अमेरिकी राष्ट्रपति जेफ्री मन्सेले सम्बोधन गरे।",
+      "out_tokens": 25,
+      "latency_sec": 1.705,
+      "eos_stop": true,
+      "rep_loop": false
+    },
+    {
+      "id": "belebele_0066",
+      "prompt": "क्याप्सूल पृथ्वीमा पुगेर वायुमण्डलमा प्रवेश गर्छ, बिहान 5 बजे (पूर्वी समय) मा, यसले उत्तरी क्यालिफर्निया, ओरेगन, नेभादा र उताह (Northern California, Oregon, Nevada and Utah) मा मानिसहरूलाई धेरै प्रकाश कार्यक्रम राख्ने अपेक्षा गरिन्छ। क्याप्",
+      "reference_answer": "उत्तरी क्यालिफोर्निया",
+      "response": "स्टारडस्ट स्पेसक्राफ्टको ब्याटहरू पहिले कहाँ देखिनेछन्? उत्तर: स्टारडस्ट स्पेसक्राफ्टको ब्याटहरू पूर्वी ओरेगन र पश्चिमी नेभाडामा देखिनेछन्।",
+      "out_tokens": 37,
+      "latency_sec": 2.554,
+      "eos_stop": true,
+      "rep_loop": false
+    },
+    {
+      "id": "belebele_0088",
+      "prompt": "JAS 39C ग्रिपेन स्थानीय समयअनुसार बिहान 9:30 बजे (0230 UTC) रनवेमा दुर्घटनाग्रस्त हुँदै विस्फोट हुन पुगेको थियो र जसले गर्दा विमानस्थलले व्यावसायिक उडानहरू बन्द गरेको थियो। पाइलटलाई स्क्वाड्रोन नेता डिलोक्रिट पट्टावीको रूपमा पहिचान गरियो। स",
+      "reference_answer": "यो घुम्यो",
+      "response": "JAS 39C ग्रिपेनको दुर्घटनामा प्रतिक्रिया दिने अग्निन्त्रकलाई स्थानीय अधिकारीहरूले स्प्रिट र स्प्रिट-एक्स फायर सिस्टमहरू प्रयोग गरी नियन्त्रण गरिएको थियो। स्प्रिट र स्प्रिट-एक्स फायर सिस्टमहरूले विमानमा विस्फोटक पदार्थहरू नष्ट गर्न विस्फोटक पदार्थहरू नष्ट गर्न विस्फोटक पदार्थहरू नष्ट गर्न विस्फोटक पदार्थहरू नष्ट गर्न विस्फोटक पदार्थहरू नष्ट गर्न विस्फोटक पदार्थहरू नष्ट गर्न विस्फोटक पदार्थहरू नष्ट ",
+      "out_tokens": 160,
+      "latency_sec": 11.053,
+      "eos_stop": false,
+      "rep_loop": true
+    }
+  ],
+  "total_job_seconds": 2572.6,
+  "est_modal_cost_usd_a100_40gb": 1.5007
+}

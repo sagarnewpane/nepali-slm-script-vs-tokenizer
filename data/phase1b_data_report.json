@@ -1,0 +1,56 @@
+{
+  "eval": {
+    "belebele_npi": 900,
+    "nepali_cls": {
+      "source": "mteb/NepaliNewsClassification",
+      "count": 498
+    },
+    "english_retention_arc": 400
+  },
+  "sft": {
+    "total_collected": 10000,
+    "scales": {
+      "2k": {
+        "count": 2000,
+        "sources": {
+          "CohereLabs/aya_dataset": 2000
+        }
+      },
+      "5k": {
+        "count": 5000,
+        "sources": {
+          "CohereLabs/aya_dataset": 3157,
+          "Saugatkafley/alpaca-nepali-sft": 713,
+          "chhatramani/general-nepali-sft-finetuning-20-task": 1130
+        }
+      },
+      "10k": {
+        "count": 10000,
+        "sources": {
+          "CohereLabs/aya_dataset": 3157,
+          "Saugatkafley/alpaca-nepali-sft": 2616,
+          "chhatramani/general-nepali-sft-finetuning-20-task": 4227
+        }
+      }
+    },
+    "rom_lossless_2k_roundtrip_pct": 100.0
+  },
+  "cpt": {
+    "nepali_train_docs": 49183,
+    "nepali_train_words": 15000976,
+    "nepali_val_docs": 500,
+    "nepali_val_words": 191460,
+    "english_replay_docs": 3436,
+    "english_replay_words": 1666915,
+    "english_replay_word_share": 0.1,
+    "skipped_quality": 1310,
+    "skipped_duplicate_or_leak": 33,
+    "rom_lossless_sample_roundtrip_pct": 100.0,
+    "line_count_parity": {
+      "devanagari": 49183,
+      "rom_lossless": 49183,
+      "rom_std": 49183,
+      "rom_nat": 49183
+    }
+  }
+}

@@ -1,0 +1,7 @@
+tier,label,script,n_items,necco_acc,elapsed_s
+medium,c0_base_dev,devanagari,670,0.2313,99.8
+medium,c2,devanagari,670,0.2612,235.2
+medium,c3,devanagari,670,0.2463,239.8
+medium,c4,rom_lossless,670,0.2463,238.3
+medium,c5,rom_std,670,0.2925,236.7
+medium,c6,rom_nat,670,0.2821,237.1

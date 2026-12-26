@@ -1,0 +1,27 @@
+# Secrets & environment
+.env
+.env.*
+.vercel/
+
+# Private human-evaluation blinding keys (NEVER commit while eval is active!)
+*answer_key_PRIVATE*
+*blind_items_BEFORE*
+
+# Local databases & runtime caches
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+
+# Multi-GB checkpoints & raw 100MB+ corpora (hosted separately on Hugging Face)
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+phase3_checkpoints/
+phase3_runs/
+cpt_train_*.jsonl

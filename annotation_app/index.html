@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ne" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nepali Blind Eval — Reading &amp; Proofing Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- QUIET, PRECISION TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-mark" aria-hidden="true">ने</div>
+      <div class="brand-text">
+        <div class="brand-title">Nepali Blind Eval</div>
+        <div class="brand-sub" id="sessionMeta">Adaptive study queue · Loading…</div>
+      </div>
+      <button class="code-chip" id="btnTopCode" type="button" hidden title="Click to copy your personal Resume Code">
+        <span class="code-chip-lbl">Code</span>
+        <span class="code-chip-val" id="topCodeVal"></span>
+      </button>
+    </div>
+
+    <div class="topbar-center" id="chapterPill" hidden>
+      <span class="chapter-label" id="chapterReadout">Passage 1</span>
+      <span class="chapter-sep" aria-hidden="true">·</span>
+      <span class="sync-badge" id="syncBadge" role="status" aria-live="polite">
+        <span class="sync-dot" aria-hidden="true"></span>
+        <span id="syncText">Saved</span>
+      </span>
+    </div>
+
+    <div class="topbar-right">
+      <div class="comfort-group" role="group" aria-label="Reading comfort controls">
+        <button class="comfort-btn" id="btnFontDown" type="button" aria-label="Decrease Nepali text size" title="Smaller text">A−</button>
+        <button class="comfort-btn" id="btnFontUp" type="button" aria-label="Increase Nepali text size" title="Larger text">A+</button>
+        <button class="comfort-btn" id="btnTheme" type="button" aria-label="Toggle night reading mode" title="Toggle night mode">☾</button>
+      </div>
+      <button class="btn-ghost" id="btnGuide" type="button">Guide</button>
+      <button class="btn-ghost" id="btnMenu" type="button" aria-haspopup="true" aria-expanded="false" hidden>Menu ▾</button>
+    </div>
+  </header>
+
+  <!-- OVERFLOW MENU POPOVER -->
+  <div class="menu-popover" id="menuPopover" role="menu" hidden>
+    <div class="menu-stat" id="menuOverallStat">Session: 0 passages · 0 cards</div>
+    <button class="menu-item" id="btnJumpNextUnrated" type="button" role="menuitem">Jump to next unrated card</button>
+    <button class="menu-item" id="btnBrowsePassages" type="button" role="menuitem">Browse or switch passage…</button>
+    <button class="menu-item" id="btnCopyCodeMenu" type="button" role="menuitem">Copy my Resume Code</button>
+    <button class="menu-item" id="btnSwitchRater" type="button" role="menuitem">Pause &amp; return to home</button>
+    <div class="menu-divider"></div>
+    <button class="menu-item" id="btnExport" type="button" role="menuitem">Export my ratings (JSON / CSV)</button>
+    <button class="menu-item" id="btnImport" type="button" role="menuitem">Import backup JSON…</button>
+    <button class="menu-item" id="btnAdminView" type="button" role="menuitem">Coordinator coverage dashboard</button>
+    <input type="file" id="fileImport" accept=".json" hidden />
+  </div>
+
+  <!-- 1. ZERO-FRICTION ADAPTIVE LANDING VIEW (WORKS FOR ANY N RATERS) -->
+  <main class="landing-shell" id="landingView">
+    <section class="landing-hero">
+      <div class="status-strip">
+        <span class="db-pill" id="landingDbStatus">Connecting…</span>
+        <span class="coverage-pill" id="landingCoveragePill" hidden></span>
+      </div>
+      <h1>Rate blind Nepali replies, one short passage at a time.</h1>
+      <p class="landing-desc">
+        Each passage takes about <strong>3 minutes</strong> (18 short blind replies). Do just <strong>one passage</strong> or keep going for as many as you like — our smart queue balances coverage automatically and never overwrites anyone else's work.
+      </p>
+    </section>
+
+    <section class="entry-card">
+      <!-- RETURNING RATER FAST-PATH (shown automatically when local profile exists) -->
+      <div class="returning-banner" id="returningBanner" hidden>
+        <div class="returning-info">
+          <div class="returning-eyebrow">WELCOME BACK</div>
+          <div class="returning-name" id="returningSummary"></div>
+          <div class="returning-meta">
+            <span>Resume Code: <strong class="mono" id="returningCode"></strong></span>
+            <button type="button" class="link-btn" id="btnCopyReturningCode">Copy</button>
+            <span aria-hidden="true">·</span>
+            <button type="button" class="link-btn" id="btnNewPerson">Not you? Switch person</button>
+          </div>
+        </div>
+        <button class="btn-primary btn-lg" id="btnQuickResume" type="button">
+          Continue Evaluating →
+        </button>
+      </div>
+
+      <!-- NEW / SWITCH RATER ENTRY FORM -->
+      <div class="entry-form" id="newRaterForm">
+        <div class="entry-mode-tabs" role="tablist" aria-label="Start or resume">
+          <button type="button" class="mode-tab active" id="tabNewRater" role="tab" aria-selected="true">I'm starting fresh</button>
+          <button type="button" class="mode-tab" id="tabResumeCode" role="tab" aria-selected="false">I have a Resume Code</button>
+        </div>
+
+        <div id="panelNewRater" class="tab-panel">
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="annotatorName">Your name or nickname <span class="req">*</span></label>
+              <input
+                id="annotatorName"
+                type="text"
+                class="text-input"
+                placeholder="e.g., Sagar, Priya, Aarav"
+                autocomplete="name"
+                maxlength="40"
+              />
+              <p class="field-hint">We'll generate a private Resume Code for you so you never overwrite another person — even if two people share the same name.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="panelResumeCode" class="tab-panel" hidden>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="resumeCodeInput">Your Resume Code <span class="req">*</span></label>
+              <input
+                id="resumeCodeInput"
+                type="text"
+                class="text-input mono-input"
+                placeholder="e.g., SAGAR-4K8M"
+                autocomplete="off"
+                spellcheck="false"
+                maxlength="32"
+              />
+              <p class="field-hint">Paste the code you received earlier to restore your completed passages on this device.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="entry-actions">
+          <button class="btn-primary btn-lg" id="btnStartSession" type="button" disabled>
+            Start My First Passage (~3 min) →
+          </button>
+          <span class="entry-note" id="entryAssignHint">Auto-assigns the passage that needs your input most.</span>
+        </div>
+      </div>
+
+      <!-- COMPACT 3-RULE IN-WORLD ORIENTATION (BOOSTS INTER-RATER AGREEMENT) -->
+      <div class="rules-strip" aria-label="Three quick scoring rules">
+        <div class="rule-item">
+          <span class="rule-num" aria-hidden="true">01</span>
+          <div>
+            <div class="rule-title">Score fluency &amp; accuracy separately</div>
+            <div class="rule-body">If a reply answers accurately and then starts repeating, still mark it <strong>Correct</strong> and flag <em>Repetition / Loop</em>.</div>
+          </div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num" aria-hidden="true">02</span>
+          <div>
+            <div class="rule-title">Judge Romanized Nepali fairly</div>
+            <div class="rule-body">Do not lower scores just because text is Romanized. Only deduct when spelling actually makes the meaning awkward or confusing.</div>
+          </div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num" aria-hidden="true">03</span>
+          <div>
+            <div class="rule-title">Accept valid rephrasing</div>
+            <div class="rule-body">Models answered open-endedly without A/B/C/D choices. Accurate answers in different words from the Gold Reference count as <strong>Correct</strong>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="entry-footer">
+        <button class="btn-ghost" id="btnLandingAdmin" type="button">Coordinator Coverage Dashboard</button>
+        <button class="btn-ghost" id="btnLandingGuide" type="button">Full Rubric &amp; Shortcuts (?)</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 2. CALM SPLIT READING & PROOFING STUDIO -->
+  <main class="desk-shell" id="deskView" hidden>
+    <!-- LEFT READING MARGIN (STABLE CONTEXT) -->
+    <aside class="reading-pane" aria-label="Source passage and reference answer">
+      <div class="pane-head">
+        <div class="pane-head-meta">
+          <span class="pane-passage-label" id="panePassageTitle">Passage 1</span>
+          <span class="pane-passage-sub" id="panePassageSub">18 blind replies</span>
+        </div>
+        <button class="btn-subtle" id="btnOpenPickerInline" type="button" title="Browse or switch to another passage">
+          Switch passage
+        </button>
+      </div>
+
+      <div class="reading-scroll">
+        <!-- Question & Gold Reference first for minimal eye travel -->
+        <section class="context-block question-block">
+          <div class="kicker">प्रश्न · QUESTION</div>
+          <p class="nepali-question" id="questionText"></p>
+
+          <div class="ref-strip">
+            <div class="block-head">
+              <span class="kicker ref-kicker">सन्दर्भ उत्तर · GOLD REFERENCE</span>
+              <button class="link-btn" id="btnToggleRef" type="button">Hide</button>
+            </div>
+            <p class="nepali-reference" id="referenceText"></p>
+          </div>
+        </section>
+
+        <section class="context-block passage-block">
+          <div class="block-head">
+            <span class="kicker">अनुच्छेद · PASSAGE</span>
+            <button class="link-btn" id="btnTogglePassage" type="button">Collapse</button>
+          </div>
+          <p class="nepali-passage" id="passageText"></p>
+        </section>
+      </div>
+    </aside>
+
+    <!-- RIGHT PROOFING DESK (HERO RESPONSE + TACTILE SCORING) -->
+    <section class="workbench-pane" aria-label="Blind response scoring desk">
+      <!-- SIGNATURE 18-CELL PROOFING STRIP -->
+      <div class="proofing-header">
+        <div class="proofing-meta-row">
+          <div class="proofing-meta-left">
+            <span class="card-counter" id="itemInPassage">Reply 1 of 18</span>
+            <span class="item-chip" id="itemIdBadge">EVAL_0000</span>
+            <span class="script-pill" id="scriptPill">Devanagari</span>
+          </div>
+          <span class="passage-done-label" id="passageDoneText">0 / 18 rated</span>
+        </div>
+        <div class="proofing-strip" id="proofingStrip" role="navigation" aria-label="18 replies in this passage"></div>
+      </div>
+
+      <!-- PASSAGE COMPLETE MICRO-BREAK & ADAPTIVE NEXT-PASSAGE SCREEN -->
+      <section class="break-card" id="breakCard" hidden>
+        <div class="break-badge" id="breakBadge">Passage Complete · 18 / 18 Saved</div>
+        <h2 id="breakTitle">Thank you — every reply is safely saved!</h2>
+        <p class="break-desc" id="breakDesc">
+          That single passage already gives balanced ratings across all 18 blind outputs. Rest your eyes for a moment, do one more passage if you have 3 minutes, or stop right here.
+        </p>
+        <div class="break-metrics" id="breakStats"></div>
+        <div class="break-code-box">
+          <span>Your Resume Code (works on any device):</span>
+          <strong class="mono" id="breakCodeVal"></strong>
+          <button type="button" class="link-btn" id="btnCopyBreakCode">Copy</button>
+        </div>
+        <div class="break-actions">
+          <button class="btn-primary btn-lg" id="btnBreakNext" type="button">Evaluate Another Passage (~3 min) →</button>
+          <button class="btn-secondary btn-lg" id="btnBreakPause" type="button">I'm Done for Now</button>
+        </div>
+      </section>
+
+      <!-- ACTIVE BLIND RESPONSE FOLIO + SCORING DECK -->
+      <div class="active-card-wrap" id="activeCardWrap">
+        <article class="response-folio">
+          <div class="response-head">
+            <div class="response-head-left">
+              <span class="kicker">BLIND AI REPLY</span>
+              <span class="word-count-chip" id="wordCountBadge">0 words</span>
+            </div>
+            <span class="saved-pill" id="savedIndicator">Not rated</span>
+          </div>
+          <div class="response-body" id="responseText"></div>
+        </article>
+
+        <section class="scoring-deck">
+          <!-- AXIS 1: FLUENCY -->
+          <div class="rating-block">
+            <div class="rating-label-row">
+              <span class="rating-title" id="fluencyHeading">1. How natural &amp; readable is the Nepali?</span>
+              <span class="subtle-hint">1 = broken/gibberish · 5 = effortless native</span>
+            </div>
+            <div class="scale-group" id="fluencyGroup" role="radiogroup" aria-labelledby="fluencyHeading">
+              <button type="button" class="scale-btn" role="radio" aria-checked="false" data-val="1">
+                <span class="scale-num">1</span>
+                <span class="scale-lbl">Broken</span>
+              </button>
+              <button type="button" class="scale-btn" role="radio" aria-checked="false" data-val="2">
+                <span class="scale-num">2</span>
+                <span class="scale-lbl">Poor</span>
+              </button>
+              <button type="button" class="scale-btn" role="radio" aria-checked="false" data-val="3">
+                <span class="scale-num">3</span>
+                <span class="scale-lbl">Okay</span>
+              </button>
+              <button type="button" class="scale-btn" role="radio" aria-checked="false" data-val="4">
+                <span class="scale-num">4</span>
+                <span class="scale-lbl">Good</span>
+              </button>
+              <button type="button" class="scale-btn" role="radio" aria-checked="false" data-val="5">
+                <span class="scale-num">5</span>
+                <span class="scale-lbl">Native</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- AXIS 2: CORRECTNESS (EXPLICITLY INDEPENDENT OF REPETITION LOOPS) -->
+          <div class="rating-block">
+            <div class="rating-label-row">
+              <span class="rating-title" id="correctnessHeading">2. Does it answer the question accurately?</span>
+              <span class="subtle-hint">Score factual accuracy even if text loops later</span>
+            </div>
+            <div class="correctness-group" id="correctnessGroup" role="radiogroup" aria-labelledby="correctnessHeading">
+              <button type="button" class="corr-btn corr-0" role="radio" aria-checked="false" data-val="0">
+                <span class="corr-label">Wrong / Off-topic</span>
+                <kbd class="keycap">Q</kbd>
+              </button>
+              <button type="button" class="corr-btn corr-1" role="radio" aria-checked="false" data-val="1">
+                <span class="corr-label">Partially Right</span>
+                <kbd class="keycap">W</kbd>
+              </button>
+              <button type="button" class="corr-btn corr-2" role="radio" aria-checked="false" data-val="2">
+                <span class="corr-label">Correct</span>
+                <kbd class="keycap">E</kbd>
+              </button>
+            </div>
+          </div>
+
+          <!-- PROGRESSIVE DISCLOSURE: OPTIONAL FAILURE TAGS & NOTE -->
+          <div class="optional-drawer">
+            <button type="button" class="drawer-toggle" id="btnToggleTags" aria-expanded="false" aria-controls="drawerBody">
+              <span id="drawerToggleLabel">+ Flag an issue or add a note (optional)</span>
+              <span class="drawer-count" id="drawerCount" hidden></span>
+            </button>
+            <div class="drawer-body" id="drawerBody" hidden>
+              <div class="tag-group" id="tagGroup" role="group" aria-label="Optional issue tags">
+                <button type="button" class="tag-chip" aria-pressed="false" data-tag="repetition_loop">Repetition / Loop</button>
+                <button type="button" class="tag-chip" aria-pressed="false" data-tag="hallucination">Wrong Fact / Hallucination</button>
+                <button type="button" class="tag-chip" aria-pressed="false" data-tag="copy_prompt">Repeats Question</button>
+                <button type="button" class="tag-chip" aria-pressed="false" data-tag="script_spelling">Spelling / Script Error</button>
+                <button type="button" class="tag-chip" aria-pressed="false" data-tag="wrong_script">Wrong Script / English</button>
+                <button type="button" class="tag-chip" aria-pressed="false" data-tag="homograph_ambiguity">Homograph Ambiguity</button>
+                <button type="button" class="tag-chip" aria-pressed="false" data-tag="register_drift">Awkward Honorific</button>
+                <button type="button" class="tag-chip" aria-pressed="false" data-tag="uncertain">Uncertain</button>
+              </div>
+              <input
+                id="noteInput"
+                type="text"
+                class="note-input"
+                placeholder="Optional note (e.g., confused कम vs काम, cut off mid-sentence)…"
+              />
+            </div>
+          </div>
+
+          <!-- ACTION FOOTER -->
+          <div class="action-footer">
+            <div class="footer-left">
+              <label class="auto-next-toggle" title="Advance automatically right after you pick both Fluency and Accuracy (pauses if issue drawer is open)">
+                <input type="checkbox" id="chkAutoNext" />
+                <span>Auto-next</span>
+              </label>
+              <span class="kbd-hint">Keys: <kbd>1</kbd>–<kbd>5</kbd>, <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd>, <kbd>←</kbd><kbd>→</kbd></span>
+            </div>
+
+            <div class="nav-buttons">
+              <button class="btn-secondary" id="btnPrevItem" type="button">← Back</button>
+              <button class="btn-primary" id="btnNextItem" type="button">Next →</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- PASSAGE PICKER MODAL (OPTIONAL MANUAL OVERRIDE) -->
+  <div class="modal-backdrop" id="pickerModal" hidden>
+    <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="pickerTitle">Choose a Passage</h2>
+          <p class="modal-sub">Most raters let the smart queue pick automatically — use this anytime to revisit or switch.</p>
+        </div>
+        <button class="icon-btn" id="btnClosePicker" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="picker-top-actions">
+          <button class="btn-primary" id="btnPickerAutoAssign" type="button">Pick Recommended Next Passage →</button>
+          <span class="export-hint" id="pickerHint"></span>
+        </div>
+        <div class="picker-grid" id="pickerGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RUBRIC & SHORTCUTS MODAL -->
+  <div class="modal-backdrop" id="guideModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <div class="modal-head">
+        <h2 id="guideTitle">Scoring Guide &amp; Keyboard Shortcuts</h2>
+        <button class="icon-btn" id="btnCloseGuide" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <h3>1. Fluency &amp; Naturalness (1–5)</h3>
+        <ul>
+          <li><strong>1 — Broken:</strong> Gibberish, severe repetition loop, or empty output.</li>
+          <li><strong>2 — Poor:</strong> Broken Nepali grammar or heavy script corruption.</li>
+          <li><strong>3 — Okay:</strong> Understandable, though awkward phrasing or minor spelling flaws.</li>
+          <li><strong>4 — Good:</strong> Natural, clear Nepali with at most tiny blemishes.</li>
+          <li><strong>5 — Native:</strong> Reads effortlessly like a fluent native Nepali speaker.</li>
+        </ul>
+
+        <h3>2. Factual Accuracy (0 / 1 / 2) — Independent of Loops</h3>
+        <ul>
+          <li><strong>Wrong / Off-topic (0):</strong> Contradicts the passage, fabricates facts, or only echoes the question.</li>
+          <li><strong>Partially Right (1):</strong> Captures part of the right idea or quotes a relevant fragment, but incomplete or mixed with errors.</li>
+          <li><strong>Correct (2):</strong> Clearly and accurately answers the question consistent with the passage. Valid answers in different words from the Gold Reference still count as <strong>Correct</strong>. If it states the right answer first and then repeats, score <strong>Correct (2)</strong> and tag <em>Repetition / Loop</em>.</li>
+        </ul>
+
+        <h3>3. Fair Script Rule &amp; Failure Tags</h3>
+        <p>
+          Judge <strong>Romanized Nepali</strong> fairly — do not deduct points simply because an answer is written in Latin letters if a native reader finds it natural and clear. Flag <em>Spelling / Script Error</em> or <em>Homograph Ambiguity</em> only when spelling actually obscures meaning. Use <em>Wrong Script / English</em> if the reply answers in English or switches scripts unexpectedly, and use <em>Uncertain</em> whenever a failure cause is unclear rather than guessing.
+        </p>
+
+        <h3>4. Keyboard Shortcuts (Desktop)</h3>
+        <div class="shortcut-grid">
+          <div><kbd>1</kbd>–<kbd>5</kbd> Fluency score</div>
+          <div><kbd>Q</kbd> / <kbd>W</kbd> / <kbd>E</kbd> Wrong / Partial / Correct</div>
+          <div><kbd>T</kbd> Toggle issue tags drawer</div>
+          <div><kbd>Enter</kbd> or <kbd>→</kbd> Next reply</div>
+          <div><kbd>←</kbd> Previous reply</div>
+          <div><kbd>?</kbd> Open / close guide</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSONAL EXPORT MODAL -->
+  <div class="modal-backdrop" id="exportModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+      <div class="modal-head">
+        <h2 id="exportTitle">Export Your Ratings</h2>
+        <button class="icon-btn" id="btnCloseExport" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="exportSummary" class="export-summary"></p>
+        <div class="export-actions">
+          <button class="btn-primary" id="btnDownloadJson" type="button">Download JSON</button>
+          <button class="btn-secondary" id="btnDownloadCsv" type="button">Download CSV</button>
+        </div>
+        <p class="export-hint">Every click is already saved automatically to the database — this export is simply an optional backup copy.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- COORDINATOR COVERAGE DASHBOARD MODAL (BUILT FOR ANY-N ANNOTATORS) -->
+  <div class="modal-backdrop" id="adminModal" hidden>
+    <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="adminTitle">Coordinator Coverage Dashboard</h2>
+          <p class="modal-sub" id="adminBackendInfo">Loading live database status…</p>
+        </div>
+        <button class="icon-btn" id="btnCloseAdmin" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="kpi-grid" id="adminKpis"></div>
+
+        <div class="admin-section">
+          <div class="admin-section-head">
+            <h3>40-Passage Coverage Map</h3>
+            <div class="legend-row">
+              <span class="leg"><i class="sw sw-0"></i>0 raters</span>
+              <span class="leg"><i class="sw sw-1"></i>1 rater</span>
+              <span class="leg"><i class="sw sw-2"></i>2 raters</span>
+              <span class="leg"><i class="sw sw-3"></i>3+ raters</span>
+            </div>
+          </div>
+          <p class="admin-note">Top row shows the <strong>5 Anchor Passages</strong> (prioritized first for Krippendorff's α inter-rater agreement). Bottom grid shows the <strong>35 Core Passages</strong>. A pulsing ring means someone is actively rating that passage right now.</p>
+          <div class="heatmap-group-label">Anchor Passages (IRR Overlap · 5 passages = 90 items)</div>
+          <div class="heatmap-row" id="adminAnchorMap"></div>
+          <div class="heatmap-group-label">Core Passages (35 passages = 630 items)</div>
+          <div class="heatmap-grid" id="adminCoreMap"></div>
+        </div>
+
+        <div class="admin-section">
+          <h3>Annotators (<span id="adminRaterCount">0</span>)</h3>
+          <div id="adminRaterList" class="admin-rater-list"></div>
+        </div>
+
+        <div class="export-actions">
+          <button class="btn-primary" id="btnDownloadAllCsv" type="button">Download All Ratings (CSV)</button>
+          <button class="btn-secondary" id="btnDownloadAllJson" type="button">Download All Ratings (JSON)</button>
+          <button class="btn-ghost" id="btnRefreshAdmin" type="button">Refresh</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

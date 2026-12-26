@@ -1,0 +1,8 @@
+tier,label,script,collision_weak_acc,collision_strong_acc,context_recovery_gain,control_weak_acc,control_strong_acc,weak_did_collision_minus_control,strong_did_collision_minus_control,elapsed_s
+medium,c0_base_dev,devanagari,0.5667,0.7167,0.15,0.6333,0.6667,-0.0667,0.05,40.2
+medium,c0_base_std,rom_std,0.5,0.6,0.1,0.5333,0.6,-0.0333,0.0,15.7
+medium,c2,devanagari,0.6333,0.8333,0.2,0.6667,0.7,-0.0333,0.1333,63.2
+medium,c3,devanagari,0.5333,0.6333,0.1,0.5667,0.5333,-0.0333,0.1,88.1
+medium,c4,rom_lossless,0.5667,0.5667,0.0,0.6,0.5667,-0.0333,0.0,56.3
+medium,c5,rom_std,0.5,0.6167,0.1167,0.6,0.5667,-0.1,0.05,57.8
+medium,c6,rom_nat,0.4667,0.5667,0.1,0.5333,0.5667,-0.0667,0.0,60.2

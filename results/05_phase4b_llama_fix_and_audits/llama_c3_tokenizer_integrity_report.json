@@ -1,0 +1,52 @@
+{
+  "llama_c3_repaired_FIXED_v2": {
+    "vocab_size_after_reload": 136256,
+    "bos_token_id": 128000,
+    "eos_token_id": 128001,
+    "pad_token_id": 128001,
+    "special_tokens_exact_match_256": true,
+    "overlap_special_vs_new_8k": 0,
+    "english_code_wrapper_100pct_invariant": true,
+    "nepali_roundtrip_100pct_ok": true,
+    "samuha_ids": [
+      136001
+    ]
+  },
+  "llama_naive_8k_FIXED_v2": {
+    "vocab_size_after_reload": 136256,
+    "bos_token_id": 128000,
+    "eos_token_id": 128001,
+    "pad_token_id": 128001,
+    "special_tokens_exact_match_256": true,
+    "overlap_special_vs_new_8k": 0,
+    "english_code_wrapper_100pct_invariant": true,
+    "nepali_roundtrip_100pct_ok": true,
+    "samuha_ids": [
+      113731,
+      116487
+    ]
+  },
+  "llama_c3_FIXED_v2_cpt_exposure": {
+    "n_added_tokens": 8000,
+    "special_token_hits_in_cpt": 0,
+    "total_ne_cpt_tokens": 12650744,
+    "new_tok_share_pct": 64.42,
+    "zero_hits_n": 25,
+    "zero_hits_pct": 0.31,
+    "lt20_hits_pct": 4.01,
+    "ge100_hits_pct": 81.94,
+    "median_hits": 387,
+    "mean_hits": 1018.7,
+    "elapsed_s": 37.5
+  },
+  "smollm2_c3": {
+    "core_specials_pinned": true,
+    "whole_seq_nepali_roundtrip_ok": true,
+    "vocab_entries": 57152
+  },
+  "gemma3_c3": {
+    "core_specials_pinned": true,
+    "whole_seq_nepali_roundtrip_ok": true,
+    "vocab_entries": 270145
+  }
+}
